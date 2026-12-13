@@ -55,3 +55,4 @@ After generating, for each skill:
 - Copy `baseline/en/` to `baseline/<language code>/` and translate the prose, including the instruction text inside `fill` and `adjust` markings. Keep every marking, name and value as it is, in the same order.
 - Write the baseline version it matches in `baseline/<language code>/VERSION`.
 - When a baseline rule changes, each localization is updated in the same change or its `VERSION` stays behind. A localization that is behind is not used for generation.
+- In the context-kit repository, `sh scripts/check-localizations.sh` confirms that a localization has the same files and the same markings in the same order as `en/`.

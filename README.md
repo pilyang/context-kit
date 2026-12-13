@@ -60,6 +60,7 @@ The generated skills are written in the language your repository's documents use
 |---|---|
 | `skills/context-kit/` | The skill: procedures, baseline, rationale for every rule, changelog, examples, the check script |
 | `evals/fixtures/` | Scripts that build sample repositories for evaluating init and upgrade |
+| `scripts/check-localizations.sh` | Maintainer check: every localization matches the English baseline in version, files and markings |
 | `docs/design.md` | The design of context-kit |
 
 Limits of this version: the repository must use git, and one skill root per repository (no monorepo support).
