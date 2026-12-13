@@ -1,0 +1,25 @@
+skills/context-kit/baseline/en/decisions/SKILL.md
+  s_c3218dfdc690e8::t_370e768f3183a9 163
+skills/context-kit/baseline/ko/decisions/SKILL.md
+  s_c3218dfdc690e8::t_c158cc7a2048c8 163
+skills/context-kit/references/init.md
+  s_c3218dfdc690e8::t_c48c71f3bb496e 9,23-24,46-47,62,83,118-119,121
+skills/context-kit/scripts/check.sh
+  s_c3218dfdc690e8::t_bf0108e784da2f 449-457
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b3f62941a7c4da6502a082a83786cef8665b440d",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
