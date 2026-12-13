@@ -1,0 +1,25 @@
+skills/context-kit/baseline/ko/architectures/SKILL.md
+  s_c3218dfdc690e8::t_31ed9c2de9fbb9 8,14
+skills/context-kit/references/init.md
+  s_c3218dfdc690e8::t_31ed9c2de9fbb9 53
+skills/context-kit/references/upgrade.md
+  s_c3218dfdc690e8::t_31ed9c2de9fbb9 87-88,92
+skills/context-kit/references/changelog.md
+  s_c3218dfdc690e8::t_31ed9c2de9fbb9 80-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "06d0bc5e83e2e76c9cc45938da379c54387d4535",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
