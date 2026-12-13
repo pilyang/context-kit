@@ -72,6 +72,7 @@ Do the four checks in "Checking the result" in [localization.md](localization.md
 Resolve `baseline/<source>/workflow-section.md` the same way and put it in the instruction file chosen in [agents.md](agents.md):
 
 - Keep the two marker comments. Upgrade finds the section by them.
+- Match the register of the instruction file: if its prose is in a polite or formal style, write the section in that style.
 - Place it near the top, after the project's one-paragraph introduction, because it governs how every task starts.
 - If the instruction file already describes how to handle architecture or decision documents, show the user the overlap and replace the old text only with approval.
 - If the file does not exist, create it with this section alone.

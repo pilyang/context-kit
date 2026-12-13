@@ -16,7 +16,7 @@ These are never translated. Checks, upgrades and links rely on them.
 | Structure and plan file names | `<kebab-case-slug>.md`, ASCII lowercase |
 | Dates | `YYYY-MM-DD` in documents, `yyyymmdd` in file names |
 | Workflow section markers | `<!-- context-kit:workflow:start -->`, `<!-- context-kit:workflow:end -->` |
-| Commands | Shell commands exactly as in the baseline |
+| Commands | Shell commands exactly as in the baseline. Placeholders in angle brackets, such as `<document path>`, are prose and are localized |
 
 Everything else is localized: section headings, table headers, template headings, the "planned" marker, all prose, the description.
 
