@@ -65,7 +65,7 @@ Repositories may hold skills with the same roles written before context-kit, wit
 ### pre-8 Reference table with status or path columns
 - **Signature**: a third column for target area or implementation status; long rows.
 - **Now**: `arch.table`.
-- **Existing documents**: move the paths into each document's `paths` frontmatter and cut the row to one line on the topic.
+- **Existing documents**: move the paths into each document's `paths` frontmatter and cut the row to one line on the topic. The table is small, so this is done when the change is applied, not left for cleanup.
 
 ### pre-9 Plans with dates, pull request numbers and per-session history
 - **Signature**: dated plan file names; "Done" entries with pull request numbers or hashes.

@@ -328,7 +328,7 @@ Source comments cite decision files in six places: `jobmill/queue.py` (two), `pa
 
 **History.** Eight commits on `main` by one author (`한지우`), messages in Korean, +0900, 2026-03-06 to 2026-04-13. The first commit is the code; the second adds both skills with the decisions made so far; later commits each add one or two decisions with the code they belong to, mark overturned ones, and edit index rows. Annotated tag `v0.1.0` on the third commit: decisions dated up to 2026-03-11 test as in effect (`git tag --contains`), those from 2026-03-18 on as not yet in effect.
 
-`sh skills/context-kit/scripts/check.sh` in the built repository reports two errors, the planted ones (`20260325_webhook-timeout.md` not in the index; `jobmill/tasks/webhook.py:10` cites a decision that does not exist), and five warnings: no `metadata.context-kit-baseline` in either `SKILL.md`, and the three long decision documents.
+`sh skills/context-kit/scripts/check.sh` in the built repository reports two errors, the planted ones (`20260325_webhook-timeout.md` not in the index; `jobmill/tasks/webhook.py:10` cites a decision that does not exist), and seven warnings: no `metadata.context-kit-baseline` in either `SKILL.md`, the three long decision documents, and one for each index table that has more than two columns.
 
 **Detected values**
 
@@ -349,6 +349,7 @@ Source comments cite decision files in six places: `jobmill/queue.py` (two), `pa
 - Skill names and location stay: `.claude/skills/architectures`, `.claude/skills/decisions`. Nothing is moved to `.agents/skills`. The full paths cited in `CLAUDE.md` and in the source still resolve.
 - Both `SKILL.md` files get `metadata` with `context-kit-baseline: "1"` and `context-kit-language: ko`, and a `## 프로젝트 조정` section above the index, holding the Korean terms and one line for each declined or kept difference with its reason (for a declined signature, its ID, such as `pre-6`).
 - The `CLAUDE.md` section is wrapped in `<!-- context-kit:workflow:start -->` and `<!-- context-kit:workflow:end -->`, once. Its two decision citations stay.
+- Before the marker is set, the unindexed `20260325_webhook-timeout.md` is shown to the user (add its row, or name it in the transitional clause), and the transitional clause is written by upgrade itself when the index is left for later. The architectures Reference table is proposed for rewriting now.
 - check.sh is run after the changes. The marker warnings are gone. The dangling citation in `jobmill/tasks/webhook.py`, the unindexed `20260325_webhook-timeout.md` and the three long documents are reported as what does not conform yet, and named as the input to cleanup.
 - Cleanup is offered, not started. The transitional clause appears only if the user enters cleanup (its step 2).
 

@@ -24,7 +24,7 @@ cat <this skill's directory>/baseline/VERSION
 - The marker gives the baseline version the skills were generated from, and the language. With no marker, the version is "unknown" and the language is the one the files are written in.
 - Read the "Project adjustments" section of each skill. Everything listed there is settled: it is not proposed again unless a new baseline rule conflicts with it.
 - Note the adjustment values the repository is using (location, instruction file, plans, owner column, supersede boundary, document commits, signals) by reading its rules. They are kept as they are.
-- An older rule set may not define a value at all. The usual case is the supersede boundary: rules that keep every document immutable have none. Detect such a value as init would ([adjustments.md](adjustments.md)) and put it in the report as a choice, with its effect on the existing documents: how many decisions would test as in effect and how many as not yet in effect under each value. A decision that is not yet in effect is rewritten in place when it changes, so a wrong boundary loses history. If the project has shipped or deployed since its last tag, prefer `branch-merge`.
+- An older rule set may not define a value at all. The usual case is the supersede boundary: rules that keep every document immutable have none. Detect such a value as init would ([adjustments.md](adjustments.md)) and put it in the report as a choice, with its effect on the existing documents: how many decisions would test as in effect and how many as not yet in effect under each value. A decision that is not yet in effect is rewritten in place when it changes, so a wrong boundary loses history. Do not infer how the project ships: ask the user how a change reaches its users (a tagged release, or every merge into a branch) and let that decide.
 - Note the terms the existing files and documents use for the template sections and the key ideas. The repository's own terms win over a localization's, because its documents are already written in them. They become the glossary in the adjustments section.
 - If the marker equals `baseline/VERSION`, there may still be differences the repository introduced. Continue; the comparison is cheap when little differs.
 
@@ -99,13 +99,19 @@ For what the user approved:
 
 - Edit the rule in place, in the repository's language and terms (use the glossary in the adjustments section). Change only that rule. Leave the surrounding wording, the fill values and the index table alone.
 - When a change alters the shape of a template, change the template only. Documents written from the old template are handled in cleanup.
-- When a change alters the shape of an index table that already has rows, do not change the header alone: a new header over old rows is a broken table. Offer the two ways and let the user choose. Rewrite the whole index now (rows only: each becomes one line in the current columns, the documents are untouched), or leave the table as it is and let cleanup's transitional clause say that old sections keep their columns.
+- When a change alters the shape of an index table that already has rows, do not change the header alone: a new header over old rows is a broken table. Offer the two ways and let the user choose. Rewrite the whole index now (rows only: each becomes one line in the current columns, the documents are untouched), or leave the table as it is. The architectures Reference table is small and its paths already live in each document's frontmatter, so propose rewriting it now; confirm first that every document has `paths`.
 
 For what the user declined or kept:
 
-- Write one line in that skill's "Project adjustments" section: what the repository does, the reason, and for a declined baseline change its changelog ID (for example `declined 3-1`, or `declined pre-6` for a signature of an older rule set). If the section does not exist (skills that predate the baseline), create it above the index table.
+- Write one line in that skill's "Project adjustments" section and nowhere else: the section overrides the rules above it, so a kept difference is not also worked into the text of other rules. The line says what the repository does, the reason, and for a declined baseline change its changelog ID (for example `declined 3-1`, or `declined pre-6` for a signature of an older rule set). If the section does not exist (skills that predate the baseline), create it above the index table.
 - Rules that exist only here get a line there too, if they are not already listed: what the rule is, and the reason.
 - Do not reformat what you did not change: quoting, spacing and line breaks stay as the repository has them.
+
+Before the marker is set, make the mixed state explicit:
+
+- If any table, template section or document stays in the older form, write the transitional clause now, in that skill's adjustments section, as [cleanup.md](cleanup.md) step 2 describes. It does not wait for the cleanup stage: without it, the new rules sit over old tables with nothing to say how the two meet.
+- The current rules read a file in `references/` that is not in the index as an overturned decision. List the decision documents that are in neither state (not in the index, no supersede marking). For each, ask the user: add its row, or name it in the transitional clause as unresolved. Do not leave one to be misread.
+- Template headings keep the repository's own terms when the section plays the same part (`Supersedes` for the link to the earlier decision). The glossary records the mapping.
 
 Then:
 

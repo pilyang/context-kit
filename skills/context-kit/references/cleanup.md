@@ -13,7 +13,7 @@ sh <this skill's directory>/scripts/check.sh
 grep -c '^|.*](references/' <skills directory>/decisions/SKILL.md   # index rows
 wc -c <skills directory>/*/SKILL.md
 grep -l "^> Superseded" <skills directory>/decisions/references/*.md | wc -l
-git grep -cE "[0-9]{8}_[a-z0-9-]+\.md" -- . ":!<skills directory>" | sort -t: -k2 -nr | head
+git grep -oE "[0-9]{8}_[a-z0-9-]+\.md" -- . ":!<skills directory>" | cut -d: -f1 | sort | uniq -c | sort -rn | head
 ```
 
 Tell the user: how many rows and how large the index is, how many documents carry supersede markings, how many exceed the size signals, where decision documents are cited from outside the skills (source, tests, instruction file) and roughly how often, and what check.sh reports.
@@ -22,7 +22,7 @@ The citation count matters. Every document that is renamed, merged or deleted ne
 
 ## 2. Write the transitional clause
 
-Until cleanup is finished, old and new forms coexist. Write that down in the "Project adjustments" section of the affected skill, in the repository's language, so that every session handles old documents the same way:
+Until cleanup is finished, old and new forms coexist. Upgrade writes this clause when it leaves anything in the older form; if it is already there, check it and go on. It sits in the "Project adjustments" section of the affected skill, in the repository's language, so that every session handles old documents the same way:
 
 - Documents and index rows written before <date> may be in the older form. Name what that form looks like (long bodies, partial supersede markings, a four-column table).
 - An old document or row is touched only when its decision changes. It is not edited just to match the form.
