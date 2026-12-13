@@ -58,7 +58,7 @@ A rule that was changed in a commit after the skills were generated is the repos
 
 Fill values are not differences. Component names, example flows, the test location and the phrases in a description belong to the project. A description is compared in the cases it covers, including their conditions ("before starting", "even when the user never says the word"), and in its pointer to the other skills.
 
-An older rule often has the project's own items inside it, such as a kind of decision the project records. Applying a signature replaces the rule, not those items: carry them into the matching list of the new rule. If an item contradicts a baseline rule (a tuning value listed as something to record), show it as Changed here.
+An older rule often has the project's own items inside it, such as a kind of decision the project records. Applying a signature replaces the rule, not those items: carry them into the matching list of the new rule. If an item contradicts a baseline rule (a tuning value listed as something to record), show it as Changed here. If the user keeps it, write in the adjustments line that it adds a kind of record to consider and does not replace the three conditions: such a record is still written only when all three hold.
 
 Also check:
 - A baseline skill the repository does not have (usually `plans`): offer it. If accepted, generate it as init would, after asking about the owner column.
@@ -116,7 +116,7 @@ Before the marker is set, make the mixed state explicit:
 Then:
 
 - Set `context-kit-baseline` under `metadata` in each skill's frontmatter to the content of `baseline/VERSION`, and `context-kit-language` to the language code. Add `metadata` if it is absent. Do this only when every Pending and Missing difference of that skill has an answer: applied, or declined and recorded. If the user left some unanswered, leave the marker as it was and list what is open.
-- If the workflow section had no markers, add them around the bullets that correspond to the baseline's. Bullets the project added stay outside, right after the end marker, and are not compared.
+- If the workflow section had no markers, add them around its heading and the bullets that correspond to the baseline's. Bullets the project added stay outside, right after the end marker. They are not compared and need no line in any adjustments section.
 - Run `sh <this skill's directory>/scripts/check.sh` from the repository's top level. Errors in documents are not fixed here, whether they come from the rule changes (decision file names that now need a date) or were there before (a dangling citation, a document missing from the index): list them as the input to cleanup.
 
 ## 6. Offer the next stage
