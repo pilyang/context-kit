@@ -1,0 +1,27 @@
+.claude-plugin/marketplace.json
+  s_c3218dfdc690e8::t_e00ee93f81a059 3
+.claude-plugin/plugin.json
+  s_c3218dfdc690e8::t_1e24b0984e00c6 4-6
+LICENSE
+  s_c3218dfdc690e8::t_8246611232bda1 1-21
+skills/context-kit/references/agent-locations.md
+  s_c3218dfdc690e8::t_4e96a64a027cc0 1-70
+skills/context-kit/scripts/check.sh
+  s_c3218dfdc690e8::t_33c3673860f58b 236-238,240,250-262,274-276,499
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "aadb0c971b6207f847db8af4aa2d6e432ddc5cc9",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
