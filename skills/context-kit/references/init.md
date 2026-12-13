@@ -6,7 +6,7 @@ Creates the skills in a repository that has none. Nine steps; do them in order.
 
 ```bash
 git rev-parse --show-toplevel
-git log --oneline | wc -l
+git log --oneline | head -50
 git ls-files | head -200
 ls -d .claude/skills .agents/skills 2>/dev/null
 ```
@@ -19,6 +19,8 @@ ls -d .claude/skills .agents/skills 2>/dev/null
 | Has decision records | `docs/adr/`, `doc/adr/`, `docs/decisions/`, `adr/`, files named like `0001-*.md` or with "Status / Context / Decision" headings | Import is proposed in step 8 |
 
 A repository can be both "has code" and "has decision records".
+
+Also read the instruction file now for text that already says how to handle architecture or decision documents ("add an ADR with the next number"). Such text will contradict the workflow section, so it is settled in the summary of step 4, before anything is written.
 
 ## 2. Detect the adjustment points
 
@@ -41,6 +43,8 @@ For an empty repository there are no components or areas yet. Describe the proje
 
 When a written source and the user disagree (a README that describes another project), use the user's words and say so in the summary.
 
+If the instruction file has guidance that the workflow section will contradict, add it to the summary: quote the existing text and say what will happen to it (replaced by the workflow section, or removed). Accepting the summary settles it. If the user wants to keep the old text, do not write the workflow section beside it: say that the two contradict and ask which one stands.
+
 Then show the summary in the form given in [adjustments.md](adjustments.md) and wait. Apply the user's corrections. Do not write any file before the user accepts the summary.
 
 ## 5. Generate the skills
@@ -55,7 +59,7 @@ For `architectures`, `decisions`, and `plans` if chosen, write `<skills director
 4. Remove every `id` comment. Replace the placeholder `<path to this skill>` in the decisions skill with the skill's real path from the repository's top level.
 5. For a language without a usable localization, write the prose in that language as [localization.md](localization.md) describes.
 
-Fill values come from the repository, not from imagination. A written source is the code and its comments, the instruction file, the README, commit messages, or what the user says:
+Fill values come from the repository, not from imagination. A written source is the code and its comments, the instruction file, the README, existing decision records (whether or not they are imported later), the messages of commits that touched the code being described, or what the user says. Do not read through the whole history looking for reasons:
 - `flow-example`, `boundary-example`, `invariant-example`: real names read from the code. If no invariant can be verified from the code yet, use a boundary example in its place and leave the invariant bullet without an example. In an empty repository leave all three bullets without examples, and in the template write `paths` as `- <a source directory of this project, ending in />`; the empty-repository note tells the later agent to fill them.
 - `left-to-code`: lists that already have one source (a schema file, a fixture suite, a constants file).
 - `test-location`: only if behaviour tests live in one recognisable place.
@@ -76,7 +80,7 @@ Resolve `baseline/<source>/workflow-section.md` the same way and put it in the i
 - Keep the two marker comments. Upgrade finds the section by them.
 - Match the register of the instruction file: if its prose is in a polite or formal style, write the section in that style.
 - Place it near the top, after the project's one-paragraph introduction or, when there is none, right after the title, because it governs how every task starts.
-- If the instruction file already describes how to handle architecture or decision documents, show the user the overlap and replace the old text only with approval.
+- Guidance in the file that contradicts the section was settled in the summary: apply what was agreed there.
 - If the file does not exist, create it with this section alone.
 
 ## 8. Fill what can be filled
@@ -111,9 +115,10 @@ If the repository has decision records, propose importing, as a table:
 | Record | Verdict | Why |
 |---|---|---|
 
-- Verdicts: import as a decision; belongs in a lighter place (name it: a test, a code comment, a why note, the instruction file); skip (superseded, or no longer true).
+- Verdicts: import as a decision; belongs in a lighter place; replaced by these skills (a record about how records are kept); skip (superseded, or no longer true).
+- A lighter-place verdict names the place and gives the exact text that would be written there, or says that the place already has it. Writing it needs the user's approval like an import.
 - Judge each against the three conditions in the generated decisions skill.
-- Import only what the user approves. An imported record becomes `yyyymmdd_<slug>.md` dated by the record's own decision date, rewritten into the template: the decision, the reasons, the rejected alternatives. The original files are left where they are unless the user asks to remove them.
+- Import only what the user approves. An imported record becomes `yyyymmdd_<slug>.md` dated by the record's own decision date, rewritten into the template: the decision, the reasons, the rejected alternatives. Keep the record's own slug, shortened if it is long. Keep only what the record states: do not add alternatives or reasons it does not give. When an imported record superseded an earlier one that is not imported, there is no `Previous decision` section; the earlier option goes into the rejected alternatives with the reason the record gives. The original files are left where they are unless the user asks to remove them.
 
 ### Plans
 
