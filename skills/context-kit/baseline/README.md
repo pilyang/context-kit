@@ -15,4 +15,6 @@ The files under `en/` are not ready-to-use skills. They carry the markings below
 | `<!-- if:condition -->` … `<!-- /if -->` | Text that exists only under a condition (`plans`, `plan-owner`, `empty-repo`, `non-english`) | Kept or dropped; the comment lines go |
 | `<!-- id:… -->` | The ID of the rule group that follows, used by `references/rationale.md` and `references/changelog.md` | Removed |
 
+Inside a markdown table cell the separator of a `fill` or `adjust` marking is written `\|`, so that the table still renders.
+
 A localization keeps every marking exactly as it is and translates only the prose, including the instructions inside `fill` markings.
