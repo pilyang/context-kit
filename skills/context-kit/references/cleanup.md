@@ -10,7 +10,7 @@ The procedure comes from a real cleanup: 229 decision records were re-judged in 
 
 ```bash
 sh <this skill's directory>/scripts/check.sh
-grep -c "references/" <skills directory>/decisions/SKILL.md      # index rows
+grep -c '^|.*](references/' <skills directory>/decisions/SKILL.md   # index rows
 wc -c <skills directory>/*/SKILL.md
 grep -l "^> Superseded" <skills directory>/decisions/references/*.md | wc -l
 git grep -cE "[0-9]{8}_[a-z0-9-]+\.md" -- . ":!<skills directory>" | sort -t: -k2 -nr | head
@@ -26,7 +26,7 @@ Until cleanup is finished, old and new forms coexist. Write that down in the "Pr
 
 - Documents and index rows written before <date> may be in the older form. Name what that form looks like (long bodies, partial supersede markings, a four-column table).
 - An old document or row is touched only when its decision changes. It is not edited just to match the form.
-- A new row added to an old-form table section follows that section's columns; a new section uses the current form.
+- A new row added to an old-form table section follows that section's columns; a new section uses the current form. If the old index is one flat table, a new row goes into it in date order, in its columns; area sections appear when the index is rewritten.
 - Overturning an old document follows the current rules.
 
 A repository that stops here is in a consistent state.

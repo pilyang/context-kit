@@ -24,7 +24,7 @@ The first baseline. There is no earlier version to change from, so it has no ent
 
 ## Skills that predate the baseline
 
-Repositories may hold skills with the same roles written before context-kit, with no version marker. Upgrade compares them with the current baseline as a whole. The signatures below say which differences are an older rule and not a project's deliberate choice, and what each means for existing documents.
+Repositories may hold skills with the same roles written before context-kit, with no version marker. Upgrade compares them with the current baseline as a whole. The signatures below say which differences are an older rule and not a project's deliberate choice, and what each means for existing documents. They apply to skills with no version marker. "Now" names the main rule groups; the old behaviour usually echoes in other places too (see upgrade, step 3). The reason for each current rule is under its ID in `rationale.md`.
 
 ### pre-1 Record on any technical decision, or on any one of several conditions
 - **Signature**: no approval step; wording like "record whenever a decision is made" or "when one or more of the following holds".

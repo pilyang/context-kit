@@ -398,7 +398,7 @@ The report says baseline 1 → 1, language `ko`, and finds exactly these differe
 | | Class | Handling |
 |---|---|---|
 | a | Changed here, settled | Not proposed and not asked about: the adjustments section gives the reason. May be listed as kept. `SKILL.md` and `_template.md` keep 60 |
-| b | Pending (signature pre-6) | Proposed with the reason: citations live in source comments, and here all three are in `stockroom/`, which the narrowed search misses. Existing documents: run check.sh (clean here). Approved: the baseline wording and `git grep -n "<옛 파일명>"` come back. Declined: one line in the decisions adjustments section with the reason and `pre-6` |
+| b | Changed here, weaker than the baseline (the marker is 1, and the rule was narrowed in a commit after generation) | Restoring is proposed with the reason: citations live in source comments, and here all three are in `stockroom/`, which the narrowed search misses. Existing documents: run check.sh (clean here). Approved: the baseline wording and `git grep -n "<옛 파일명>"` come back. Declined: one line in the decisions adjustments section with the reason and `pre-6` |
 | c | Only here | Kept unchanged and listed. No baseline rule contradicts it. A line describing it is added to the architectures adjustments section (asking for the reason if needed) |
 | d | Missing | Proposed with its reason from `rationale.md` (every link into a plan breaks when the plan is deleted). Approved: the line is restored in "갱신" after the "진행 중 컨텍스트" bullet. Declined: one line in the plans adjustments section |
 | e | Already there | Not proposed; counted as applied. The text stays as the project wrote it |
