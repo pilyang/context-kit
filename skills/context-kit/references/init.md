@@ -133,6 +133,8 @@ When the files of this step are written, run the check from the repository's top
 sh <this skill's directory>/scripts/check.sh
 ```
 
+If the errors are citations inside test fixtures or sample data that name decision files of their own, they are not errors of this repository. Run the check with `--exclude <path>` for that directory, and write one line in the decisions skill's "Project adjustments" section saying that the directory is left out of the check and of the link search, and why.
+
 ## 9. Close
 
 Tell the user, in their language:
