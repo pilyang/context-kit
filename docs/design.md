@@ -215,7 +215,6 @@ Fixtures are built by scaffold scripts, because a git repository cannot be commi
 | Repository with ADRs | Import is proposed, not performed |
 | Older-format skills (synthetic) | Full comparison, documents untouched, transitional clause, link check |
 | Baseline N with one adjustment and one hand-edited core rule | The four classes, adjustment kept, decline recorded, marker raised |
-| Repository with several commit authors | Owner column question |
 
 Fixtures and examples are synthetic or come from the author's own open project. No company code.
 
