@@ -1,0 +1,27 @@
+skills/context-kit/examples/plans/m5-ax-adapter.md
+  s_c3218dfdc690e8::t_f5dc02ca38c118 1-41
+skills/context-kit/examples/architectures/reentrancy-and-safety.md
+  s_c3218dfdc690e8::t_67d1bf05003725 1-133
+skills/context-kit/examples/README.md
+  s_c3218dfdc690e8::t_c872d0b1eb7252 28
+  s_c3218dfdc690e8::t_6c1fa45724390f 12
+  s_c3218dfdc690e8::t_df1f2efee09b84 1-11,13-27
+skills/context-kit/examples/decisions/20260902_count-policy-expressibility.md
+  s_c3218dfdc690e8::t_f550ab2304d045 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7507521fb8a6c00b93b67e97789ba15a29d61969",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
