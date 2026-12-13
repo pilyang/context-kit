@@ -2,7 +2,7 @@
 last-verified: <YYYY-MM-DD>
 paths:
   # Only the code paths this document actually describes. Listed broadly, every unrelated commit triggers a check.
-  - {{fill:paths-example | one real source path prefix of this project, ending in /...}}
+  - {{fill:paths-example | one real source directory of this project, ending in /, such as src/core/}}
 ---
 
 # <Title — the name of the structure or flow covered>

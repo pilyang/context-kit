@@ -2,17 +2,16 @@
 name: architectures
 description: >
   The current structure of {{fill:project | the project's name and a few words on what it is}} — component boundaries,
-  {{fill:main-flow | the main flow in a few words, such as "the path from key input to execution"}}, invariants —
-  recorded and kept current. Structure documents are split under references/; read only the ones needed.
+  {{fill:main-flow | the main flow in a few words, such as "the path from key input to execution"}}, invariants — kept current.
   Use whenever: (1) the structure or a flow has to be understood —
-  {{fill:ask-phrases | three or four things this user actually says when asking about structure, quoted, in the user's language}} —
-  look in references before digging through the code;
+  {{fill:ask-phrases | two or three things this user actually says when asking about structure, quoted, in the user's language}} —
+  read references before digging through the code;
   (2) code work that affects the structure starts or finishes —
   {{fill:components | four to eight components of this project, by the names used in its code}}: adding, moving or deleting
-  types or modules, changing a contract between components, adding a dependency — read the related documents before starting
-  and update them in the same turn the work finishes, even when the user never says "architecture";
-  (3) an explicit request — {{fill:explicit-phrases | two or three phrases, such as "check the structure docs", in the user's language}}.
-  The reasons behind decisions belong to the decisions skill<!-- if:plans -->, work in progress to the plans skill<!-- /if -->.
+  types or modules, changing a contract between components, adding a dependency — read the related documents first
+  and update them in the same turn, even when the user never says "architecture";
+  (3) an explicit request — {{fill:explicit-phrases | one or two phrases, such as "check the structure docs", in the user's language}}.
+  Reasons for decisions: the decisions skill<!-- if:plans -->. Work in progress: the plans skill<!-- /if -->.
 metadata:
   context-kit-baseline: "{{adjust:baseline-version | from baseline/VERSION}}"
   context-kit-language: "{{adjust:language | language code, such as en or ko}}"
@@ -43,7 +42,7 @@ Record:
 - Invariants that break silently when violated — {{fill:invariant-example | one real invariant of this project}}
 - Why notes — one to three lines beside the structure they explain, when the structure is at risk of being reverted or the reason is a constraint the code does not show
 
-Left to the code: function signatures, logic inside a single file, the directory tree{{fill:left-to-code | further lists that already have a single source in this project, each with that source named, such as "the full key mapping (the fixture tests are the source)"; omit when there are none}}.
+Left to the code: function signatures, logic inside a single file, the directory tree{{fill:left-to-code | further lists that already have a single source in this project, each with that source named, such as "the full key mapping (the fixture tests are the source)". The value starts with a comma and a space; omit when there are none}}.
 
 <!-- id:arch.overview -->
 `references/overview.md` is the entry point. It shows the whole at component level; details go in the individual references.
@@ -74,6 +73,7 @@ Left to the code: function signatures, logic inside a single file, the directory
    ```
    - No output: current. Use it as it is
    - Output: if those commits disagree with the document, update it first, then use it. If they do not, raise only `last-verified` in the frontmatter to today (the base commit moves forward only when the document changes)
+   - The document is not committed yet: it cannot be judged, because the command prints nothing either way. Treat it as unverified and compare it with the code
 3. For a question the documents do not answer, read the code to answer it, and if it meets "What to record", leave it as a new reference
 4. Follow the invariants and contracts you read. If one cannot be followed, that is a change to the structure: tell the user, and first check whether a decision in the decisions skill's table applies
 

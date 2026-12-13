@@ -24,7 +24,9 @@ Type names, function names, file paths and code keep their original form in any 
 
 ## Which source to generate from
 
-1. If `baseline/<language>/` exists and its `VERSION` equals `baseline/VERSION`, generate from it. Its wording has been used in real work; do not rephrase it.
+For English, generate from `baseline/en/`. For another language:
+
+1. If `baseline/<language>/` exists and its `VERSION` equals `baseline/VERSION`, generate from it. Its wording has been used in real work; do not rephrase it. Two things are not rephrasing: changing the register of the workflow section to match the instruction file, and filling the `glossary` with the terms the localization itself uses.
 2. If it exists but its `VERSION` is lower, generate from `baseline/en/` and use the localization only as a guide to terms and style.
 3. Otherwise generate from `baseline/en/`.
 
@@ -40,11 +42,11 @@ Type names, function names, file paths and code keep their original form in any 
 
 After generating, for each skill:
 
-1. Walk the baseline's `id` groups in order and confirm each is present, with the same number of rules.
+1. Open the baseline file beside the generated one. For each `id` group in the baseline, in order, find its rules in the generated file and confirm that none is missing and none is weaker. Outside the fill and adjust positions and the unchosen variants, the two should say the same.
 2. Confirm that no fixed token was translated.
-3. Confirm no marking is left:
+3. Confirm no marking is left. Run this on the directory that holds the real files: `grep -r` does not follow symlinked skill directories, and would report nothing.
    ```bash
-   grep -rnE '\{\{(fill|adjust):|<!-- (variant|/variant|if|/if|id):?' <skills directory>
+   grep -rnE '\{\{(fill|adjust):|<!-- (variant|/variant|if|/if|id):?' <directory with the real skill files> <instruction file>
    ```
 4. Read the description once as the user: would the phrases in it match what they say?
 

@@ -7,7 +7,7 @@ A repository may also change any other rule. That is a free adjustment: it is no
 | Point | Marking in the baseline | Values | Set by |
 |---|---|---|---|
 | Document language | `adjust:language`, `if:non-english`, the language of all prose | Any | Detected |
-| Skill location | The directory the skills are written to | See `agents.md` | Detected |
+| Skill location | The directory the skills are written to | See `agent-locations.md` | Detected |
 | Instruction file | `fill:instruction-file` | `CLAUDE.md`, `AGENTS.md` | Detected |
 | Use plans | `if:plans` | Yes, no | Asked |
 | Plan owner column | `variant:plan-owner`, `if:plan-owner` | `on`, `off` | Asked, when plans are used |
@@ -28,7 +28,7 @@ Take the first that gives an answer:
 When the signals disagree (an English instruction file, a user writing in Korean), say which was chosen and why in the summary. Code comments and commit messages are weak signals; use them only to break a tie.
 
 ### Skill location and instruction file
-Follow `agents.md`.
+Follow `agent-locations.md`.
 
 ### Supersede boundary
 The boundary is the event after which a decision counts as "in effect": others have lived with it, so overturning it leaves a record.
@@ -66,7 +66,7 @@ With the owner column `off`, the generated plans skill carries a line in its adj
 
 ## The summary
 
-One screen, before anything is written. The user corrects it in their reply.
+One screen, before anything is written, with the labels in the user's language. The user corrects it in their reply.
 
 ```
 Language            Korean (from AGENTS.md and this conversation)
@@ -78,7 +78,10 @@ Document commits    same commit as the code
 Plans               yes, owner column off, up to 3 active
 Decisions signal    40 rows
 Descriptions        <the three draft descriptions, in full>
+Project rules       <the project-specific values that become rules: what is left to the code,
+                     where behaviour tests live, outside constraints, domain items to record
+                     or not record; "none" when nothing was evident>
 Glossary            <for a non-English language: the chosen terms>
 ```
 
-The descriptions are part of the summary because they decide whether the skills are ever loaded, and only the user knows what they actually say when they ask.
+The descriptions are part of the summary because they decide whether the skills are ever loaded, and only the user knows what they actually say when they ask. The project rules are there because they are written into the skills as rules and the user has not otherwise seen them.

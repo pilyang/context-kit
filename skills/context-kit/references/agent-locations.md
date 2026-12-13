@@ -24,7 +24,7 @@ No single directory is read by both Claude Code and Codex.
 | Other agents only | `.agents/skills` |
 | Claude Code and others | `.agents/skills` holds the real directories; `.claude/skills/<name>` is a symlink to each |
 
-Which agents are in use is read from the repository: `CLAUDE.md` or `.claude/` means Claude Code; `AGENTS.md`, `.agents/`, `.codex/`, `.gemini/` or `.github/copilot-instructions.md` mean others. The agent running this skill counts too. When nothing indicates either, use the directory of the agent running this skill.
+Which agents are in use: what the user says comes first. Otherwise it is read from the repository: `CLAUDE.md` or `.claude/` means Claude Code; `AGENTS.md`, `.agents/`, `.codex/`, `.gemini/` or `.github/copilot-instructions.md` mean others. The agent running this skill counts too. When nothing indicates either, use the directory of the agent running this skill.
 
 Creating the symlinks, one per skill, from the repository's top level:
 
@@ -65,6 +65,6 @@ The file the section is written to is the value of the `instruction-file` fill i
 
 - Frontmatter has only `name`, `description` and `metadata`. Other keys are rejected by some clients.
 - `name` equals the directory name: lowercase letters, digits and single hyphens.
-- `description` is at most 1024 characters and puts the main trigger first. Some agents shorten descriptions when many skills are installed.
+- `description` is at most 1024 characters (characters, not bytes) and puts the main trigger first. Some agents shorten descriptions when many skills are installed.
 - Links between documents are relative paths.
 - The rules say "when the user invokes this skill by name" and never a tool's own syntax (`/name`, `$name`).

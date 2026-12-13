@@ -43,7 +43,7 @@ metadata:
 <!-- id:dec.lighter-place -->
 | 내용 | 담을 자리 |
 |---|---|
-| 동작이 이렇다는 사실 | 테스트{{fill:test-location \| 괄호 안에, 이 프로젝트의 동작 테스트가 있는 곳; 한 곳으로 정해지지 않으면 생략}} |
+| 동작이 이렇다는 사실 | 테스트{{fill:test-location \| 이 프로젝트의 동작 테스트가 있는 곳. 값은 공백으로 시작하고 괄호로 감싼다; 한 곳으로 정해지지 않으면 생략}} |
 | 코드 한 지점의 이유 | 코드 주석 |
 | 구조 옆에 붙는 이유 1~3줄 | architectures 의 why 노트 |
 | 항상 지켜야 하는 규칙 | {{fill:instruction-file}} |
@@ -55,7 +55,7 @@ metadata:
 기록하는 것:
 - 그럴듯한 대안을 근거를 갖고 기각한 구조·방향 선택
 - 실측이 근거인 선택. 측정 조건과 수치를 남긴다
-- 코드에 보이지 않는 외부 제약{{fill:external-constraints | 괄호 안에, 이 프로젝트가 만나는 외부 제약의 종류, 예: 플랫폼 동작, 규제, 고객사와의 계약}}이 근거인 선택
+- 코드에 보이지 않는 외부 제약{{fill:external-constraints | 이 프로젝트가 만나는 외부 제약의 종류, 예: 플랫폼 동작, 규제, 고객사와의 계약. 값은 괄호로 감싼다; 드러난 것이 없으면 생략}}이 근거인 선택
 {{fill:domain-record | 이 프로젝트에 특유한, 반드시 기록할 결정 종류를 bullet 로 더, 각각 이유와 함께, 예: "기준 동작과 일부러 다르게 가기로 한 선택. 이유가 남아야 나중에 버그로 고쳐지지 않는다"; 없으면 생략}}
 
 기록하지 않는 것:
@@ -94,10 +94,10 @@ git tag --contains $(git log --diff-filter=A --format=%h -1 -- <옛 결정 문�
 
 출력이 없으면 아직 시행 전, 태그가 나오면 시행 중이다. 아직 커밋되지 않은 문서도 아직 시행 전이다.
 <!-- variant:supersede-boundary=branch-merge -->
-판정 — 옛 결정 문서가 {{adjust:boundary-branches | 다른 사람들이 작업의 기준으로 삼는 branch 하나 또는 여럿, 예: main dev}} 에 들어간 적이 있는가:
+판정 — 옛 결정 문서가 {{adjust:boundary-branches | 다른 사람들이 작업의 기준으로 삼는 branch 하나 또는 여럿, 여기서는 문장에 맞게 나열, 예: `main` 또는 `dev`}} 에 들어간 적이 있는가:
 
 ```bash
-git log {{adjust:boundary-branches}} --oneline -- <옛 결정 문서 경로>
+git log {{adjust:boundary-branches | 같은 branch 들을 공백으로 구분}} --oneline -- <옛 결정 문서 경로>
 ```
 
 출력이 없으면 아직 시행 전, 커밋이 하나라도 나오면 시행 중이다. 결정을 내린 그 branch 나 PR 안에서 뒤집힌 결정은 거의 항상 아직 시행 전이다.

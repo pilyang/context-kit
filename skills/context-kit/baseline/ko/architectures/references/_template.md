@@ -2,7 +2,7 @@
 last-verified: <YYYY-MM-DD>
 paths:
   # 이 문서가 실제로 설명하는 코드 경로만. 넓게 잡으면 무관한 커밋마다 검증이 걸린다.
-  - {{fill:paths-example | 이 프로젝트의 실제 소스 경로 접두사 하나, /... 로 끝나게}}
+  - {{fill:paths-example | 이 프로젝트의 실제 소스 디렉터리 하나, / 로 끝나게, 예: src/core/}}
 ---
 
 # <제목 — 다루는 구조·흐름의 이름>

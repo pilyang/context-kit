@@ -22,7 +22,7 @@ A repository can be both "has code" and "has decision records".
 
 ## 2. Detect the adjustment points
 
-Follow [adjustments.md](adjustments.md) and [agents.md](agents.md). Detect everything that can be detected before asking anything.
+Follow [adjustments.md](adjustments.md) and [agent-locations.md](agent-locations.md). Detect everything that can be detected before asking anything.
 
 ## 3. Ask the two questions
 
@@ -35,7 +35,7 @@ The description decides whether a skill is loaded at the moment it is needed. A 
 - **Components and areas** come from the code: the names used in directories, modules and types, not paraphrases. Four to eight for architectures; four to six areas for decisions.
 - **Phrases** are what this user would say, in the language they use with the agent. Take them from this conversation and the instruction file where possible; otherwise propose natural ones and let the user correct them in the summary.
 - Keep the shape of the baseline description: what the skill is, then "Use whenever" with the numbered cases, then what the other skills cover.
-- At most 1024 characters. The first case is the one that matters most.
+- At most 1024 characters, counted as characters. In English the fixed text of the baseline description already takes about half of that, so the fills together have roughly 400 characters: prefer fewer, sharper phrases and components to a complete list. The first case is the one that matters most.
 
 For an empty repository there are no components yet. Describe the project in the user's words, write the component case generically, and rely on the note placed in step 5 to refine it later.
 
@@ -53,15 +53,15 @@ For `architectures`, `decisions`, and `plans` if chosen, write `<skills director
 4. Remove every `id` comment.
 5. For a language without a usable localization, write the prose in that language as [localization.md](localization.md) describes.
 
-Fill values come from the repository, not from imagination:
+Fill values come from the repository, not from imagination. A written source is the code and its comments, the instruction file, the README, commit messages, or what the user says:
 - `flow-example`, `boundary-example`, `invariant-example`: real names read from the code. If no invariant can be verified from the code yet, use a boundary example in its place and leave the invariant bullet without an example.
 - `left-to-code`: lists that already have one source (a schema file, a fixture suite, a constants file).
 - `test-location`: only if behaviour tests live in one recognisable place.
-- `domain-record`, `domain-not-record`, `external-constraints`: only what the instruction file, README or the user has made evident, such as a reference behaviour the project follows or deliberately departs from, or regulation it answers to. When nothing is evident, omit them. Do not invent domain rules.
+- `domain-record`, `domain-not-record`, `external-constraints`: only what a written source makes evident, such as a reference behaviour the project follows or deliberately departs from, or regulation it answers to. When nothing is evident, omit them. Do not invent domain rules.
 
-Both tables start with their header row only. The `overview.md` row in the architectures baseline is added in step 8, when that file is written; in an empty repository it is added later, with the file. Area sections of the decisions table appear with the first decision.
+Every index table starts with its header row only. Leave out the `overview.md` row that the architectures baseline shows: it is added in step 8, when that file is written, and in an empty repository later, with the file. Area sections of the decisions table appear with the first decision.
 
-If symlinks are part of the chosen location, create them now ([agents.md](agents.md)).
+If symlinks are part of the chosen location, create them now ([agent-locations.md](agent-locations.md)).
 
 ## 6. Check what was generated
 
@@ -69,7 +69,7 @@ Do the four checks in "Checking the result" in [localization.md](localization.md
 
 ## 7. Write the workflow section
 
-Resolve `baseline/<source>/workflow-section.md` the same way and put it in the instruction file chosen in [agents.md](agents.md):
+Resolve `baseline/<source>/workflow-section.md` the same way and put it in the instruction file chosen in [agent-locations.md](agent-locations.md):
 
 - Keep the two marker comments. Upgrade finds the section by them.
 - Match the register of the instruction file: if its prose is in a polite or formal style, write the section in that style.
@@ -93,14 +93,16 @@ Resolve `baseline/<source>/workflow-section.md` the same way and put it in the i
 
 Hold to these while writing:
 - State only what the code shows. An invariant is written only if you found the code that depends on it.
-- A why note needs a reason that is written somewhere: a comment, a commit message, the README, or the user's words. Where the reason is unknown, leave the why note out. Do not guess.
-- `paths` is narrow: the directories or files the document actually describes.
+- A why note needs a reason from a written source (the same list as in step 5). Where the reason is unknown, leave the why note out. Do not guess.
+- `paths` is narrow: the directories or files the document actually describes. `overview.md` is the exception: its `paths` are the top-level source directories of the components it names. It will be flagged often, and the check there is quick: did a component or the main flow change.
 - `last-verified` is today (`date +%Y-%m-%d`).
 - The example in `examples/architectures/` shows the level of detail to aim for.
 
 ### Decisions
 
 Leave them empty. Say so, and say why: reasons cannot be read from code, and the first decisions will be proposed as work happens.
+
+A commit message you came across that states a reason and a rejected alternative is a written record. Use it for a why note. If it looks like it meets the three conditions, mention it to the user as a candidate decision, with the commit, and record it only if they approve. Do not search the history for such commits.
 
 If the repository has decision records, propose importing, as a table:
 

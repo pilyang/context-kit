@@ -43,7 +43,7 @@ Record only when **all three** conditions hold.
 <!-- id:dec.lighter-place -->
 | Content | Where it goes |
 |---|---|
-| The fact that the behaviour is this | A test{{fill:test-location \| in parentheses, where this project's behaviour tests live; omit when there is no single place}} |
+| The fact that the behaviour is this | A test{{fill:test-location \| where this project's behaviour tests live. The value starts with a space and is in parentheses; omit when there is no single place}} |
 | The reason for one spot in the code | A code comment |
 | One to three lines of reason beside a structure | A why note in architectures |
 | A rule that always holds | {{fill:instruction-file}} |
@@ -55,7 +55,7 @@ What reaches the last row: explaining the rejected alternatives with their reaso
 Record:
 - A choice of structure or direction where a plausible alternative was rejected for a reason
 - A choice whose reason is a measurement. Keep the conditions and the numbers
-- A choice whose reason is an outside constraint the code does not show{{fill:external-constraints | in parentheses, the kinds of outside constraint this project meets, such as platform behaviour, regulation, a contract with a client}}
+- A choice whose reason is an outside constraint the code does not show{{fill:external-constraints | the kinds of outside constraint this project meets, such as platform behaviour, regulation, a contract with a client. The value starts with a space and is in parentheses; omit when none is evident}}
 {{fill:domain-record | further bullets for kinds of decision specific to this project that must be recorded, each with why, such as "a choice to deliberately differ from the reference behaviour — the reason must remain, or it will later be fixed as a bug"; omit when there are none}}
 
 Do not record:
@@ -94,10 +94,10 @@ git tag --contains $(git log --diff-filter=A --format=%h -1 -- <old decision doc
 
 No output means it is not yet in effect; a tag means it is in effect. A document that is not committed yet is also not yet in effect.
 <!-- variant:supersede-boundary=branch-merge -->
-The test — has the old decision document reached {{adjust:boundary-branches | the branch or branches others work from, such as main dev}}:
+The test — has the old decision document reached {{adjust:boundary-branches | the branch or branches others work from, written here as a list in prose, such as `main` or `dev`}}:
 
 ```bash
-git log {{adjust:boundary-branches}} --oneline -- <old decision document path>
+git log {{adjust:boundary-branches | the same branches, separated by spaces}} --oneline -- <old decision document path>
 ```
 
 No output means it is not yet in effect; any commit means it is in effect. A decision overturned inside the same branch or pull request it was made in is almost always not yet in effect.

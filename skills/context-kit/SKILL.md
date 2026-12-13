@@ -51,7 +51,7 @@ Look for the skills in `.claude/skills` and `.agents/skills`. Skills of the same
 | `baseline/<language>/` | A localization, usable when its `VERSION` equals `baseline/VERSION` |
 | `references/adjustments.md` | The adjustment points: how to detect, what to ask, defaults |
 | `references/localization.md` | What is fixed, what is localized, how to write in another language |
-| `references/agents.md` | Where each agent looks for skills and instruction files |
+| `references/agent-locations.md` | Where each agent looks for skills and instruction files |
 | `references/rationale.md` | Why each rule exists |
 | `references/changelog.md` | What changed per baseline version, and the signatures of older rule sets |
 | `examples/` | One good structure document, decision document and plan |
