@@ -1,0 +1,11 @@
+{
+  "name": "context-kit",
+  "owner": { "name": "pilyang" },
+  "plugins": [
+    {
+      "name": "context-kit",
+      "source": "./",
+      "description": "Sets up and upgrades a repository's own project-context skills: architectures, decisions and plans."
+    }
+  ]
+}
