@@ -110,7 +110,7 @@ For what the user declined or kept:
 Before the marker is set, make the mixed state explicit:
 
 - If any table, template section or document stays in the older form, write the transitional clause now, in that skill's adjustments section, as [cleanup.md](cleanup.md) step 2 describes. It does not wait for the cleanup stage: without it, the new rules sit over old tables with nothing to say how the two meet.
-- The current rules read a file in `references/` that is not in the index as an overturned decision. List the decision documents that are in neither state (not in the index, no supersede marking). For each, ask the user: add its row, or name it in the transitional clause as unresolved. Do not leave one to be misread.
+- The current rules read a file in `references/` that is not in the index as an overturned decision. List the decision documents that are in neither state (not in the index, no supersede marking). For each, ask the user: add its row, or name it in the transitional clause as unresolved. Recommend the clause when a cleanup is likely, since cleanup judges the document anyway and may remove it. Do not leave one to be misread.
 - Template headings keep the repository's own terms when the section plays the same part (`Supersedes` for the link to the earlier decision). The glossary records the mapping.
 
 Then:

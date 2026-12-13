@@ -35,10 +35,10 @@ A repository that stops here is in a consistent state.
 
 One batch is a set of documents that are judged together and committed together.
 
-- For decisions, a batch is one area section of the index, or two small related ones. Records on one topic must be in the same batch, because they are merged into one document. When the old index is one flat table, group the records by topic, using the areas named in the decisions skill's description, and propose those groups as the batches; each becomes an area section when its batch lands, placed above the remaining flat table.
+- For decisions, a batch is one area section of the index, or two small related ones. Records on one topic must be in the same batch, because they are merged into one document. When the old index is one flat table, group the records by topic, using the areas named in the decisions skill's description, and propose those groups as the batches; each becomes an area section when its batch lands, placed above the remaining flat table. Records that fit no area form their own batch, taken last; if they turn out to share a topic, name the area then.
 - Order the batches so that each can be checked on its own. Start with a small one.
 - Before the first batch, deal with records that are out of scope as a whole kind, such as records about how the documents themselves are maintained. They are removed, and their content already lives in the skill files.
-- Structure documents are brought to the current form in the batch whose decisions they link to. Those that link no decision go in the last batch.
+- Structure documents are brought to the current form in the batch whose decisions they link to; when they link decisions in several batches, in the last of those. Those that link no decision go in the last batch.
 
 Show the batches as a list with the number of records in each. The user may reorder or resize.
 
@@ -51,9 +51,9 @@ Read every record in the batch. Judge each against the three recording condition
 
 Verdicts:
 
-- **Keep as it is.** It meets the conditions and is already close to the form.
+- **Keep as it is.** It meets the conditions and is already close to the form. Its substance does not change; fixing its links, and removing a line that another verdict in the batch makes untrue, are part of keeping it.
 - **Keep, rewrite to the form.** It meets the conditions but carries narrative, code paths or history. The decision, the reasons and the rejected alternatives stay; the rest goes.
-- **Merge into `<topic>`.** Several records hold the current decision on one topic between them. They become one whole-topic document that carries the decision, the reasons that still hold and the alternatives that are still rejected.
+- **Merge into `<topic>`.** Several records hold the current decision on one topic between them. They become one whole-topic document that carries the decision, the reasons that still hold and the alternatives that are still rejected. The test for merging: would overturning one of them overturn the others? If not, they are separate decisions and stay separate documents, even when they sit in the same area.
 - **Move to a lighter place.** Name the place: a new test, a code comment at a named spot, a why note in a named structure document, the instruction file.
 - **Delete.** It defines behaviour that tests already pin, repeats what the code shows, or records a superseded step with no remaining value. Git keeps it.
 
@@ -66,8 +66,9 @@ Wait for the user's verdict on the table. They will change some rows; apply thei
 ## 5. Apply the batch
 
 - Write the merged documents from the template. Each holds the whole current decision; no partial supersedes, no history of how it was reached. Up to 40 lines; if a topic does not fit, check whether it is two decisions.
-- A merged document's file name carries the date of the decision as it now stands. When the substance was settled by the earliest record and later records only refined it, use the earliest date. When a later record overturned part of it, use that later date. Reuse an existing file name when the merged document keeps that record's topic and date: fewer citations change.
+- A merged document's file name carries the date of the decision as it now stands. When the substance was settled by the earliest record and later records only refined it, use the earliest date. When a later record overturned part of it, use that later date. Reuse an existing file name: the name of the record whose date the merged document carries, unless its slug no longer describes the topic. Fewer citations change that way.
 - Move reasons to their lighter places. A reason moved into a code comment is written at the spot it explains, in the code's comment language. Source files change in comments only.
+- Before deleting a record that was overturned, carry over what is still true of it into the document that now holds the topic: the overturned option itself becomes a rejected alternative with the reason it was dropped, and so does every alternative that record rejected and that is still rejected.
 - Delete the absorbed and deleted records. Do not leave supersede markings pointing at merged documents: the old records were consolidated, not overturned.
 - A document that stays may name a deleted record in its section on the previous decision. Rewrite that entry as prose without the file name ("until 2026-03, retries used a fixed interval; the record is in git"), so that it does not read as a broken link.
 - Rewrite the batch's index section in the current form: two columns, one line of about 60 characters per row, file-name order.
@@ -89,7 +90,7 @@ git diff -- . ":!<skills directory>" ":!*.md"     # must be comment-only changes
 
 - No new errors from check.sh. An error that belongs to a later batch may remain; say which batch owns it.
 - Non-document files differ only in comments and in tests that a verdict added. If the project has a fast build or test command, run it.
-- check.sh cannot see content lost in a merge. Reread each merged document against the records it absorbed: every reason that still holds and every alternative that is still rejected is there.
+- check.sh cannot see content lost in a merge or a deletion. Reread each surviving document against the records it absorbed and the overturned records deleted on its topic: every reason that still holds and every alternative that is still rejected is there.
 - One commit for the batch, following the repository's commit conventions, saying how many records became how many and where the rest went. Commit only with the user's agreement; a standing agreement for the whole cleanup is enough.
 
 Then go to the next batch at step 4.
@@ -101,6 +102,7 @@ When every batch is done:
 - Remove the transitional clause from the adjustments section.
 - Add one lasting note there if the supersede boundary is the release tag: documents rewritten during cleanup were added by recent commits, so the tag test reports them as not yet in effect. Until the next release, compare the decision date written in such a document with the date of the last release tag. Remove this note after that release.
 - If the repository keeps eval files or other material that names decision documents, fix the names there.
+- The comment changes made source files newer than the structure documents that describe them, so the freshness check of the architectures skill now fires for those documents. Confirm for each that only comments changed and raise its `last-verified`.
 - Run check.sh once more and report the before and after: rows, index size, documents.
 
 ## What cleanup does not do
