@@ -1,0 +1,23 @@
+scripts/check-localizations.sh
+  s_c3218dfdc690e8::t_a8ea16ae60b285 1-44
+README.md
+  s_c3218dfdc690e8::t_5c878866ca7626 63
+skills/context-kit/references/localization.md
+  s_c3218dfdc690e8::t_da2fbff1a168de 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "060a9131aa6b101f5791052a3d0139e23cab6ca3",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
