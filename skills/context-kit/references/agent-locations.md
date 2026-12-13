@@ -37,6 +37,8 @@ Claude Code discovers skills through such symlinks (verified with 2.1.346). Tell
 - On Windows, git checks symlinks out as plain files unless symlink support is enabled. A team with Windows users can keep one location and accept that the other agent does not see the skills.
 - Agents that read both directories may list each skill twice.
 
+Some agents guard their own configuration directories. Codex (0.177, `workspace-write` sandbox) refuses writes under `.agents/` and `.git/` unless the user approves them, and a non-interactive run cannot approve. If a write to the skill location is refused, do not put the skills somewhere the agents will not read: tell the user which approval is needed, or prepare the files as a patch for them to apply.
+
 Never move an existing skill directory or rename an existing skill. Instruction files and source comments cite the full path.
 
 ## Instruction files

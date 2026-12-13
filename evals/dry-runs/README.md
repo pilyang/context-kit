@@ -70,7 +70,14 @@ The package was changed after each of nine runs (five init, four upgrade). The k
 - Instructions that live only in the package, needed later by an agent that has only the generated skill (the empty-repository note).
 - A new rule that gives an existing document a wrong meaning (a decision missing from the index read as overturned).
 
-Not yet run: the cleanup stage past its second step.
+The cleanup stage has been run to the end twice on `legacy-skills`; the two runs kept the same decisions in substance and ended with different sets of files (8 and 6 documents).
+
+## Other agents
+
+The `ko-agents-md` scenario was run once with Codex (`codex exec`, 0.177, `workspace-write`), pointing it at the package by path. It followed the procedure and produced the same shape of result as the Claude Code runs: Korean skills in `.agents/skills`, three symlinks under `.claude/skills`, the workflow section in `AGENTS.md`, `CLAUDE.md` with the import, `main dev` as the boundary branches, the owner column, and a clean `check.sh`. Two things differed:
+
+- Its sandbox refused writes under `.agents/` and `.git/` in the repository, and a non-interactive run cannot approve them. It built the result in a temporary clone and left a patch. An interactive session would ask for approval instead.
+- Asked afterwards, Codex listed the three generated skills as available, by name and path. It did not show their descriptions without opening the files, so in Codex the workflow section of `AGENTS.md` may matter more than the description for triggering. This was observed once and not investigated.
 
 ## Why not `claude plugin eval`
 
