@@ -1,0 +1,29 @@
+skills/context-kit/SKILL.md
+  s_c3218dfdc690e8::t_f5819532529aa9 1-60
+skills/context-kit/references/localization.md
+  s_c3218dfdc690e8::t_a221e89dac19ae 1-55
+skills/context-kit/references/init.md
+  s_c3218dfdc690e8::t_1b694c953932af 1-61,63-67,69-115,124-132
+  s_c3218dfdc690e8::t_6adeaa12c1750e 62,68,116-123
+skills/context-kit/references/agents.md
+  s_c3218dfdc690e8::t_ca906c5a75a4f8 1-70
+skills/context-kit/references/adjustments.md
+  s_c3218dfdc690e8::t_e76ab0881b1190 1-61,63-84
+  s_c3218dfdc690e8::t_ab373e0c9f01da 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d9a38b02a59b02f4a90c4ed30fe3567aa50eaf93",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
