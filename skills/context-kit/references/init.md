@@ -20,7 +20,7 @@ ls -d .claude/skills .agents/skills 2>/dev/null
 
 A repository can be both "has code" and "has decision records".
 
-Also read the instruction file now for text that already says how to handle architecture or decision documents ("add an ADR with the next number"). Such text will contradict the workflow section, so it is settled in the summary of step 4, before anything is written.
+Also read the instruction file now for text that already says how to handle architecture or decision documents ("add an ADR with the next number"). Such text will contradict the workflow section, so it is settled in the summary of step 4, before anything is written. Note pointers to the existing records in the README or a contributing guide as well ("the reasons behind the design are in docs/adr"); they go in the summary with a proposed rewording, and are changed only if the user agrees.
 
 ## 2. Detect the adjustment points
 
@@ -28,7 +28,7 @@ Follow [adjustments.md](adjustments.md) and [agent-locations.md](agent-locations
 
 ## 3. Ask the two questions
 
-Whether to use plans, and if so whether more than one person will run them. Nothing else is asked. See [adjustments.md](adjustments.md).
+Whether to use plans, and if so whether more than one person will run them. No other adjustment point is asked. See [adjustments.md](adjustments.md).
 
 ## 4. Draft the descriptions and show the summary
 
@@ -59,7 +59,7 @@ For `architectures`, `decisions`, and `plans` if chosen, write `<skills director
 4. Remove every `id` comment. Replace the placeholder `<path to this skill>` in the decisions skill with the skill's real path from the repository's top level.
 5. For a language without a usable localization, write the prose in that language as [localization.md](localization.md) describes.
 
-Fill values come from the repository, not from imagination. A written source is the code and its comments, the instruction file, the README, existing decision records (whether or not they are imported later), the messages of commits that touched the code being described, or what the user says. Do not read through the whole history looking for reasons:
+Fill values come from the repository, not from imagination. A written source is the code and its comments, the instruction file, the README, existing decision records, the messages of commits that touched the code being described, or what the user says. Do not read through the whole history looking for reasons:
 - `flow-example`, `boundary-example`, `invariant-example`: real names read from the code. If no invariant can be verified from the code yet, use a boundary example in its place and leave the invariant bullet without an example. In an empty repository leave all three bullets without examples, and in the template write `paths` as `- <a source directory of this project, ending in />`; the empty-repository note tells the later agent to fill them.
 - `left-to-code`: lists that already have one source (a schema file, a fixture suite, a constants file).
 - `test-location`: only if behaviour tests live in one recognisable place.
@@ -99,7 +99,7 @@ Resolve `baseline/<source>/workflow-section.md` the same way and put it in the i
 
 Hold to these while writing:
 - State only what the code shows. An invariant is written only if you found the code that depends on it.
-- A why note needs a reason from a written source (the same list as in step 5). Where the reason is unknown, leave the why note out. Do not guess.
+- A why note needs a reason from a written source (the same list as in step 5). Where the reason is unknown, leave the why note out. Do not guess. A why note whose reason comes from an existing decision record is written only after the user has answered the import proposal below, because that record may be imported, or its verdict may be exactly this why note.
 - `paths` is narrow: the directories or files the document actually describes. `overview.md` is the exception, as the generated skill says: its `paths` are the top-level source directories of the components it names.
 - `last-verified` is today (`date +%Y-%m-%d`).
 - The example in `examples/architectures/` shows the level of detail to aim for.
@@ -110,7 +110,7 @@ Leave them empty. Say so, and say why: reasons cannot be read from code, and the
 
 A commit message you came across that states a reason and a rejected alternative is a written record. Use it for a why note. If it looks like it meets the three conditions, mention it to the user as a candidate decision, with the commit, and record it only if they approve. Do not search the history for such commits.
 
-If the repository has decision records, propose importing, as a table:
+If the repository has decision records, first write one line in the decisions skill's "Project adjustments" section, because the skill says that a decision missing from its table is not recorded: "Earlier decision records are in `<path>`. Until they have been reviewed, look there too when the table has no answer." Then propose importing, as a table:
 
 | Record | Verdict | Why |
 |---|---|---|
@@ -118,7 +118,8 @@ If the repository has decision records, propose importing, as a table:
 - Verdicts: import as a decision; belongs in a lighter place; replaced by these skills (a record about how records are kept); skip (superseded, or no longer true).
 - A lighter-place verdict names the place and gives the exact text that would be written there, or says that the place already has it. Writing it needs the user's approval like an import.
 - Judge each against the three conditions in the generated decisions skill.
-- Import only what the user approves. An imported record becomes `yyyymmdd_<slug>.md` dated by the record's own decision date, rewritten into the template: the decision, the reasons, the rejected alternatives. Keep the record's own slug, shortened if it is long. Keep only what the record states: do not add alternatives or reasons it does not give. When an imported record superseded an earlier one that is not imported, there is no `Previous decision` section; the earlier option goes into the rejected alternatives with the reason the record gives. The original files are left where they are unless the user asks to remove them.
+- Import only what the user approves. An imported record becomes `yyyymmdd_<slug>.md` dated by the record's own decision date, rewritten into the template: the decision, the reasons, the rejected alternatives. Keep the record's own slug, shortened if it is long. Keep only what the record states: do not add alternatives or reasons it does not give. When an imported record superseded an earlier one that is not imported, there is no `Previous decision` section; the earlier option goes into the rejected alternatives with the reason the record gives. A consequence the record states as a constraint ("requires Python 3.11") goes into the decision; other consequences are left in the original. Alternatives that an earlier, superseded record rejected are carried over only if the imported record still rejects them. Link each imported decision from the why note of the structure document it explains, as the decisions skill's own procedure requires. The original files are left where they are unless the user asks to remove them.
+- When the proposal has been answered and applied, replace the line in the adjustments section with: "Earlier records in `<path>` were reviewed on <date>. Those that are decisions are in the table; the rest are kept there for history and are not current decisions."
 
 ### Plans
 

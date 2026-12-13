@@ -77,6 +77,9 @@ Supersede boundary  release tag (v0.1.0 … v0.2.0 found)
 Document commits    same commit as the code
 Plans               yes, owner column off, up to 3 active
 Decisions signal    40 rows
+Replaces            <existing guidance about architecture or decision documents, quoted,
+                     with what happens to it; pointers elsewhere, with the proposed wording;
+                     "nothing" when there is none>
 Descriptions        <the draft description of each skill, in full>
 Project rules       <the project-specific values that become rules: what is left to the code,
                      where behaviour tests live, outside constraints, domain items to record

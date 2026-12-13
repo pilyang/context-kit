@@ -160,7 +160,7 @@ When a rule in this file is changed, write here what changed and why. What is wr
 ## Decision table
 
 <!-- id:dec.table -->
-One section per area: a `###` heading with the area's name, then its own table with the header below. Within a section, file-name order. When no section fits, make a new one.
+One section per area: a `###` heading with the area's name, then its own table with the header below. Within a section, file-name order. When no section fits, make a new one. The empty table below is only the form; remove it when the first section is added.
 
 | Decision | Document |
 |---|---|
