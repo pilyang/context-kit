@@ -40,7 +40,7 @@ Repositories may hold skills with the same roles written before context-kit, wit
 ### pre-3 Partial supersede
 - **Signature**: `> Superseded (partial) by …` markings with "overturned part / valid part"; index rows with tails such as "(partly replaced on …)".
 - **Now**: `dec.supersede`.
-- **Existing documents**: existing partial markings stay. A topic is consolidated into one whole-topic document the next time its decision changes, or in the cleanup stage.
+- **Existing documents**: existing partial markings stay. A topic is consolidated into one whole-topic document the next time its decision changes, or in the cleanup stage. Older markings often carry the qualifier in the repository's language (`> Superseded (부분) by …`); `check.sh` accepts any word in the parentheses, so they need no edit.
 
 ### pre-4 Decisions always rewritten in place, undated file names
 - **Signature**: "every file in references/ is currently valid"; file names without a date prefix.
