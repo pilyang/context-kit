@@ -1,0 +1,20 @@
+evals/dry-runs/README.md
+  s_c3218dfdc690e8::t_524c634018797a 1-73
+  s_c3218dfdc690e8::t_a45afe115f5527 74-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3d901332cf6d88b4fc63a77b721149ed5f485fff",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
