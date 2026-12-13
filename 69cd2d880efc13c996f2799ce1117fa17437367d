@@ -1,0 +1,39 @@
+skills/context-kit/baseline/en/architectures/SKILL.md
+  s_c3218dfdc690e8::t_88f87ebd26b8cb 1-129
+skills/context-kit/baseline/en/workflow-section.md
+  s_c3218dfdc690e8::t_e4f186c155ed21 1-10
+skills/context-kit/references/rationale.md
+  s_c3218dfdc690e8::t_89bf60fcec82e1 1-114
+skills/context-kit/baseline/en/decisions/references/_template.md
+  s_c3218dfdc690e8::t_ad51eca2f916ab 1-23
+skills/context-kit/baseline/en/decisions/SKILL.md
+  s_c3218dfdc690e8::t_063d3e0b5ffce6 1-166
+skills/context-kit/baseline/README.md
+  s_c3218dfdc690e8::t_01a69d6df810b4 1-18
+skills/context-kit/references/changelog.md
+  s_c3218dfdc690e8::t_fe5434982b5bc3 1-84
+skills/context-kit/baseline/en/plans/references/_template.md
+  s_c3218dfdc690e8::t_719417dc2486b6 1-30
+skills/context-kit/baseline/en/architectures/references/_template.md
+  s_c3218dfdc690e8::t_3a8726b06b717b 1-34
+skills/context-kit/baseline/en/plans/SKILL.md
+  s_c3218dfdc690e8::t_c3ea8ae8d66304 1-113
+skills/context-kit/baseline/VERSION
+  s_c3218dfdc690e8::t_d34c2d7b8b3890 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "69cd2d880efc13c996f2799ce1117fa17437367d",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
