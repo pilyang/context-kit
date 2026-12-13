@@ -1,0 +1,40 @@
+skills/context-kit/baseline/ko/architectures/references/_template.md
+  s_c3218dfdc690e8::t_34d493674838ec 5
+skills/context-kit/references/adjustments.md
+  s_c3218dfdc690e8::t_4e96a64a027cc0 10,31,69,81-83,87
+skills/context-kit/baseline/en/architectures/references/_template.md
+  s_c3218dfdc690e8::t_34d493674838ec 5
+skills/context-kit/references/localization.md
+  s_c3218dfdc690e8::t_4e96a64a027cc0 27-29,45,47,49
+skills/context-kit/baseline/ko/decisions/SKILL.md
+  s_c3218dfdc690e8::t_34d493674838ec 46,58,97,100
+skills/context-kit/references/init.md
+  s_c3218dfdc690e8::t_4e96a64a027cc0 25,38,56,60,62,64,72,96-97,105
+  s_c3218dfdc690e8::t_82515d2313f65e 106
+skills/context-kit/SKILL.md
+  s_c3218dfdc690e8::t_4e96a64a027cc0 54
+skills/context-kit/baseline/ko/architectures/SKILL.md
+  s_c3218dfdc690e8::t_34d493674838ec 46,77
+skills/context-kit/baseline/en/architectures/SKILL.md
+  s_c3218dfdc690e8::t_34d493674838ec 5,7-8,11-14,45,76
+skills/context-kit/baseline/en/decisions/SKILL.md
+  s_c3218dfdc690e8::t_34d493674838ec 46,58,97,100
+skills/context-kit/references/agent-locations.md
+  s_c3218dfdc690e8::t_11fe9365d409b2 27,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1418796aef8014c6da846a23495e706441f7c3b4",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
