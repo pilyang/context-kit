@@ -1,0 +1,26 @@
+evals/fixtures/README.md
+  s_c3218dfdc690e8::t_71146ee011cdbf 401
+skills/context-kit/references/changelog.md
+  s_c3218dfdc690e8::t_934b68ac31902a 27
+skills/context-kit/references/upgrade.md
+  s_c3218dfdc690e8::t_934b68ac31902a 33,45,47,51-61,68,86,93-94,107-108,112-114,118
+  s_c3218dfdc690e8::t_19c5dd185d8ba9 27-28
+skills/context-kit/references/cleanup.md
+  s_c3218dfdc690e8::t_9d9dc6ac8dd61b 13,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e26af40c32585d011d80a171113a8e1544d30777",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
