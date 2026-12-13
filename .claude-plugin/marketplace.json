@@ -1,6 +1,6 @@
 {
   "name": "context-kit",
-  "owner": { "name": "pilyang" },
+  "owner": { "name": "pilyang", "email": "pilyang.dev@gmail.com" },
   "plugins": [
     {
       "name": "context-kit",
