@@ -106,7 +106,7 @@ metadata:
 ## Reference 문서 형식
 
 <!-- id:arch.paths -->
-`references/_template.md` 를 복사해 시작한다. `paths` 는 문서가 실제로 설명하는 코드 경로만 넣는다. 넓게 잡으면 무관한 커밋마다 검증이 걸려 판정이 무의미해진다.
+`references/_template.md` 를 복사해 시작한다. `paths` 는 문서가 실제로 설명하는 코드 경로만 넣는다. 넓게 잡으면 무관한 커밋마다 검증이 걸려 판정이 무의미해진다. `overview.md` 는 예외다. `paths` 는 문서가 이름을 든 컴포넌트의 최상위 소스 디렉터리이고, 여기서의 검증은 컴포넌트나 전체 흐름이 바뀌었는지만 본다.
 
 ## 프로젝트 조정
 
@@ -117,7 +117,7 @@ metadata:
 - 용어: {{fill:glossary | "why note", "reference", "invariant", "planned" 에 대해 이 언어로 고른 말. 이후 문서가 같은 말을 쓰도록}}
 <!-- /if -->
 <!-- if:empty-repo -->
-- 아직 구조가 없다. 여러 파일에 걸친 첫 코드가 들어오면 `references/overview.md` 를 쓰고, 이 skill 의 description 에 있는 임시 컴포넌트를 실제 컴포넌트로 바꾸고, 이 줄을 지운다
+- 아직 구조가 없다. 여러 파일에 걸친 첫 코드가 들어오면: `references/_template.md` 를 복사해 `references/overview.md` 를 쓰고(전체 흐름은 다이어그램, 컴포넌트는 표, 불변식은 코드에서 확인한 것만) Reference 표에 행을 추가한다; 위 "기록한다" 목록과 템플릿의 `paths` 줄에 코드의 실제 이름으로 예시를 채운다; 이 skill 의 description 에서 컴포넌트를, decisions skill 의 description 에서 영역을 일반적으로 적은 문구를 실제 이름으로 바꾸고 두 description 을 사용자에게 보여준다; 그리고 이 줄을 지운다
 <!-- /if -->
 
 ## Reference 표
@@ -125,6 +125,10 @@ metadata:
 <!-- id:arch.table -->
 행은 문서가 추가·삭제·이름 변경될 때만 바꾼다. 내용은 문서가 다루는 주제 한 줄이다. 구현 상태와 코드 경로는 넣지 않는다 (경로는 각 문서 frontmatter 의 `paths`).
 
+<!-- if:empty-repo -->
+첫 구조가 생기기 전까지 표는 비어 있다. "프로젝트 조정" 의 메모를 본다.
+
+<!-- /if -->
 | 문서 | 다루는 주제 |
 |---|---|
 | [overview.md](references/overview.md) | {{fill:overview-topic \| 한 줄: 전체 흐름과 컴포넌트}} |

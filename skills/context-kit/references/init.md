@@ -37,7 +37,9 @@ The description decides whether a skill is loaded at the moment it is needed. A 
 - Keep the shape of the baseline description: what the skill is, then "Use whenever" with the numbered cases, then what the other skills cover.
 - At most 1024 characters, counted as characters. In English the fixed text of the baseline description already takes about half of that, so the fills together have roughly 400 characters: prefer fewer, sharper phrases and components to a complete list. The first case is the one that matters most.
 
-For an empty repository there are no components yet. Describe the project in the user's words, write the component case generically, and rely on the note placed in step 5 to refine it later.
+For an empty repository there are no components or areas yet. Describe the project in the user's words, write the component case of architectures and the areas of decisions generically, and rely on the note placed in step 5 to refine both later.
+
+When a written source and the user disagree (a README that describes another project), use the user's words and say so in the summary.
 
 Then show the summary in the form given in [adjustments.md](adjustments.md) and wait. Apply the user's corrections. Do not write any file before the user accepts the summary.
 
@@ -54,7 +56,7 @@ For `architectures`, `decisions`, and `plans` if chosen, write `<skills director
 5. For a language without a usable localization, write the prose in that language as [localization.md](localization.md) describes.
 
 Fill values come from the repository, not from imagination. A written source is the code and its comments, the instruction file, the README, commit messages, or what the user says:
-- `flow-example`, `boundary-example`, `invariant-example`: real names read from the code. If no invariant can be verified from the code yet, use a boundary example in its place and leave the invariant bullet without an example.
+- `flow-example`, `boundary-example`, `invariant-example`: real names read from the code. If no invariant can be verified from the code yet, use a boundary example in its place and leave the invariant bullet without an example. In an empty repository leave all three bullets without examples, and in the template write `paths` as `- <a source directory of this project, ending in />`; the empty-repository note tells the later agent to fill them.
 - `left-to-code`: lists that already have one source (a schema file, a fixture suite, a constants file).
 - `test-location`: only if behaviour tests live in one recognisable place.
 - `domain-record`, `domain-not-record`, `external-constraints`: only what a written source makes evident, such as a reference behaviour the project follows or deliberately departs from, or regulation it answers to. When nothing is evident, omit them. Do not invent domain rules.
@@ -73,7 +75,7 @@ Resolve `baseline/<source>/workflow-section.md` the same way and put it in the i
 
 - Keep the two marker comments. Upgrade finds the section by them.
 - Match the register of the instruction file: if its prose is in a polite or formal style, write the section in that style.
-- Place it near the top, after the project's one-paragraph introduction, because it governs how every task starts.
+- Place it near the top, after the project's one-paragraph introduction or, when there is none, right after the title, because it governs how every task starts.
 - If the instruction file already describes how to handle architecture or decision documents, show the user the overlap and replace the old text only with approval.
 - If the file does not exist, create it with this section alone.
 
@@ -94,7 +96,7 @@ Resolve `baseline/<source>/workflow-section.md` the same way and put it in the i
 Hold to these while writing:
 - State only what the code shows. An invariant is written only if you found the code that depends on it.
 - A why note needs a reason from a written source (the same list as in step 5). Where the reason is unknown, leave the why note out. Do not guess.
-- `paths` is narrow: the directories or files the document actually describes. `overview.md` is the exception: its `paths` are the top-level source directories of the components it names. It will be flagged often, and the check there is quick: did a component or the main flow change.
+- `paths` is narrow: the directories or files the document actually describes. `overview.md` is the exception, as the generated skill says: its `paths` are the top-level source directories of the components it names.
 - `last-verified` is today (`date +%Y-%m-%d`).
 - The example in `examples/architectures/` shows the level of detail to aim for.
 

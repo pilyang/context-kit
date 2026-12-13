@@ -105,7 +105,7 @@ When the user invokes this skill by name:
 ## Reference document format
 
 <!-- id:arch.paths -->
-Start from a copy of `references/_template.md`. `paths` lists only the code paths the document actually describes. Listed broadly, every unrelated commit triggers a check and the judgement means nothing.
+Start from a copy of `references/_template.md`. `paths` lists only the code paths the document actually describes. Listed broadly, every unrelated commit triggers a check and the judgement means nothing. `overview.md` is the exception: its `paths` are the top-level source directories of the components it names, and the check there is only whether a component or the main flow changed.
 
 ## Project adjustments
 
@@ -116,7 +116,7 @@ When a rule in this file is changed, write here what changed and why. What is wr
 - Terms: {{fill:glossary | the words chosen in this language for "why note", "reference", "invariant" and "planned", so that later documents use the same ones}}
 <!-- /if -->
 <!-- if:empty-repo -->
-- No structure exists yet. When the first code that spans more than one file lands, write `references/overview.md`, replace the placeholder components in this skill's description with the real ones, and delete this line
+- No structure exists yet. When the first code that spans more than one file lands: copy `references/_template.md` to `references/overview.md` (the main flow as a diagram, the components as a table, only invariants verified in the code) and add its row to the Reference table; give the "Record" list above and the `paths` line of the template real examples from the code; replace the generic wording about components in this skill's description, and about areas in the decisions skill's description, with the real names, and show both descriptions to the user; then delete this line
 <!-- /if -->
 
 ## Reference table
@@ -124,6 +124,10 @@ When a rule in this file is changed, write here what changed and why. What is wr
 <!-- id:arch.table -->
 A row changes only when a document is added, deleted or renamed. The content is one line on the topic the document covers. Implementation status and code paths do not go here (paths are in each document's `paths` frontmatter).
 
+<!-- if:empty-repo -->
+The table is empty until the first structure exists. See the note under "Project adjustments".
+
+<!-- /if -->
 | Document | Topic |
 |---|---|
 | [overview.md](references/overview.md) | {{fill:overview-topic \| one line: the whole flow and the components}} |
