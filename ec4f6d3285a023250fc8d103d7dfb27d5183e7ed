@@ -1,0 +1,21 @@
+skills/context-kit/scripts/check.sh
+  s_c3218dfdc690e8::t_d7deee392940b0 417-419
+  s_c3218dfdc690e8::t_179449237a1ba7 1-4,6-9,14-46,48-53,57-68,74-140,151-235,239,241-249,263-273,277-340,343-347,349-416,420-448,458-498,500-512
+  s_c3218dfdc690e8::t_2c6b3eefd6ac02 341-342,348
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec4f6d3285a023250fc8d103d7dfb27d5183e7ed",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
