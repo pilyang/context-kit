@@ -37,7 +37,7 @@ The description decides whether a skill is loaded at the moment it is needed. A 
 - **Components and areas** come from the code: the names used in directories, modules and types, not paraphrases. Four to eight for architectures; four to six areas for decisions.
 - **Phrases** are what this user would say, in the language they use with the agent. Take them from this conversation and the instruction file where possible; otherwise propose natural ones and let the user correct them in the summary.
 - Keep the shape of the baseline description: what the skill is, then "Use whenever" with the numbered cases, then what the other skills cover.
-- At most 1024 characters, counted as characters. In English the fixed text of the baseline description already takes about half of that, so the fills together have roughly 400 characters: prefer fewer, sharper phrases and components to a complete list. The first case is the one that matters most.
+- At most 1024 characters, counted as characters. In English the fixed text of the baseline description already takes about half of that, so the fills together have roughly 400 characters (other languages differ; count the result): prefer fewer, sharper phrases and components to a complete list. The first case is the one that matters most.
 
 For an empty repository there are no components or areas yet. Describe the project in the user's words, write the component case of architectures and the areas of decisions generically, and rely on the note placed in step 5 to refine both later.
 

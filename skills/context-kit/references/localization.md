@@ -16,6 +16,7 @@ These are never translated. Checks, upgrades and links rely on them.
 | Structure and plan file names | `<kebab-case-slug>.md`, ASCII lowercase |
 | Dates | `YYYY-MM-DD` in documents, `yyyymmdd` in file names |
 | Workflow section markers | `<!-- context-kit:workflow:start -->`, `<!-- context-kit:workflow:end -->` |
+| Explicit invocation word | `update` (the architectures skill's "with `update` or an area"). An area may be named in any language |
 | Commands | Shell commands exactly as in the baseline. Placeholders in angle brackets, such as `<document path>`, are prose and are localized |
 
 Everything else is localized: section headings, table headers, template headings, the "planned" marker, all prose, the description.
@@ -34,8 +35,12 @@ For English, generate from `baseline/en/`. For another language:
 
 - Write each rule from what it means, in the way a careful technical writer in that language would state it. Do not translate sentence by sentence; translated rules read as foreign and are followed less well.
 - Keep the same rules in the same order. Do not add, drop, merge or soften a rule. "Must" stays "must"; a signal stays a signal.
-- Decide the terms first, then write. Fix one word each for: why note, reference, invariant, planned, rejected alternative, previous decision, in effect, Done, Remaining, Context in progress, project adjustments. Use the term the language's developers already use; keep the English word where that is what they use.
-- Write the chosen terms in each generated skill's "Project adjustments" section (the `glossary` fill), so that documents written later and later upgrades use the same words.
+- Decide the terms first, then write. Fix one word each for: why note, reference, invariant, planned, rejected alternative, previous decision, in effect, not yet in effect, Done, Remaining, Context in progress, project adjustments, and any other recurring term you had to choose (decision, structure document, plan, area, freshness). Use the term the language's developers already use; keep the English word where that is what they use.
+- Write the chosen terms in each generated skill's "Project adjustments" section (the `glossary` fill), so that documents written later and later upgrades use the same words. Each skill's glossary lists the terms that skill uses; the fill names the minimum, so add the others you fixed.
+- Write rule text in the plain declarative register technical documentation uses in that language. The instruction file's register matters only for the workflow section.
+- Punctuation follows the language. Where a fill instruction says a value "starts with a comma and a space" or "is in parentheses", use the language's own list separator and brackets.
+- In a language written without spaces between words, a folded YAML description (`description: >`) turns each line break into a space. Break its lines only after sentence-final punctuation, or write it on one line.
+- Limits given in characters are characters in every language: 1024 for a description, about 60 for an index row, 40 and 200 lines for documents. A language that says more per character simply fits more.
 - The example phrases in the descriptions are what this user would actually type or say. Write them in the user's language and register, not as translations of the English examples.
 
 ## Checking the result
