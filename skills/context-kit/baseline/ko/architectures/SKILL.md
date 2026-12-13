@@ -5,13 +5,13 @@ description: >
   {{fill:main-flow | 주요 흐름을 몇 단어로, 예: "키 입력에서 실행까지의 흐름"}}, 불변식 — 를
   기록하고 최신으로 유지하는 skill. references/ 에 구조 문서를 나누어 두고 필요한 문서만 읽는다.
   Use whenever: (1) 구조·흐름 파악이 필요할 때 —
-  {{fill:ask-phrases | 이 사용자가 구조를 물을 때 실제로 하는 말 3~4개, 따옴표로, 사용자의 언어로}} —
+  {{fill:ask-phrases | 이 사용자가 구조를 물을 때 실제로 하는 말 2~3개, 따옴표로, 사용자의 언어로}} —
   코드를 뒤지기 전에 references 를 먼저 본다;
   (2) 구조에 영향을 주는 코드 작업을 시작하거나 마쳤을 때 —
   {{fill:components | 이 프로젝트의 컴포넌트 4~8개, 코드에서 쓰는 이름으로}}: 타입·모듈 추가·이동·삭제,
   컴포넌트 사이 계약 변경, 의존성 추가 — 시작 전에 관련 문서를 읽고
   작업을 마친 같은 턴에 문서를 갱신한다. 사용자가 "architecture" 라고 말하지 않아도 해당한다;
-  (3) 명시 요청 — {{fill:explicit-phrases | 2~3개 문구, 예: "구조 문서 확인", 사용자의 언어로}}.
+  (3) 명시 요청 — {{fill:explicit-phrases | 1~2개 문구, 예: "구조 문서 확인", 사용자의 언어로}}.
   결정의 근거는 decisions skill<!-- if:plans -->, 진행 중인 작업은 plans skill<!-- /if --> 이 담당한다.
 metadata:
   context-kit-baseline: "{{adjust:baseline-version | baseline/VERSION 의 값}}"

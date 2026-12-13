@@ -84,11 +84,12 @@ Already there (1)
 For what the user approved:
 
 - Edit the rule in place, in the repository's language and terms (use the glossary in the adjustments section). Change only that rule. Leave the surrounding wording, the fill values and the index table alone.
-- When a change alters the shape of a table or template, change the table header or template only. Existing rows and documents are handled in cleanup.
+- When a change alters the shape of a template, change the template only. Documents written from the old template are handled in cleanup.
+- When a change alters the shape of an index table that already has rows, do not change the header alone: a new header over old rows is a broken table. Offer the two ways and let the user choose. Rewrite the whole index now (rows only: each becomes one line in the current columns, the documents are untouched), or leave the table as it is and let cleanup's transitional clause say that old sections keep their columns.
 
 For what the user declined or kept:
 
-- Write one line in that skill's "Project adjustments" section: what the repository does, the reason, and for a declined baseline change its changelog ID (for example `declined 3-1`). If the section does not exist (skills that predate the baseline), create it above the index table.
+- Write one line in that skill's "Project adjustments" section: what the repository does, the reason, and for a declined baseline change its changelog ID (for example `declined 3-1`, or `declined pre-6` for a signature of an older rule set). If the section does not exist (skills that predate the baseline), create it above the index table.
 - Rules that exist only here get a line there too, if they are not already listed.
 
 Then:

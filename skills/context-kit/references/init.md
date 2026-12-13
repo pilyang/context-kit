@@ -50,7 +50,7 @@ For `architectures`, `decisions`, and `plans` if chosen, write `<skills director
 1. Resolve every `variant` to the chosen value and every `if` by its condition (`plans`, `plan-owner`, `empty-repo`, `non-english`).
 2. Replace every `adjust` with its value. `baseline-version` is the content of `baseline/VERSION`.
 3. Replace every `fill` with a value from this project, following its instruction. A fill that says "omit when there are none" leaves nothing behind, not an empty bullet.
-4. Remove every `id` comment.
+4. Remove every `id` comment. Replace the placeholder `<path to this skill>` in the decisions skill with the skill's real path from the repository's top level.
 5. For a language without a usable localization, write the prose in that language as [localization.md](localization.md) describes.
 
 Fill values come from the repository, not from imagination. A written source is the code and its comments, the instruction file, the README, commit messages, or what the user says:

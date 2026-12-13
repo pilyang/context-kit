@@ -77,6 +77,12 @@ Repositories may hold skills with the same roles written before context-kit, wit
 - **Now**: fixed names.
 - **Existing documents**: keep the existing names. Instruction files and source comments cite these paths, and renaming gains nothing a reader would notice. Record the names in the adjustments section.
 
+### pre-11 Decision template with impact scope and verdict columns
+- **Signature**: template sections for the affected code paths or clients ("impact scope"); an alternatives table with a verdict column ("rejected / deferred").
+- **Now**: `dec.procedure` (the document holds only the decision, the reasons and the rejected alternatives).
+- **Why**: lists of code paths go stale with the code, and a "deferred" alternative is an open question, which belongs in a plan or an issue.
+- **Existing documents**: none have to change. New documents use the current template.
+
 ## Cautions for cleanup
 
 - **Consolidating breaks the release test.** A document rewritten or newly created during cleanup was added by a recent commit, so `git tag --contains` on its first commit reports it as not yet in effect. For such documents compare the decision date written in the document with the date of the last release tag, and note this in the adjustments section until the next release.
