@@ -1,0 +1,21 @@
+skills/context-kit/references/init.md
+  s_c3218dfdc690e8::t_f4841c4ccae819 75
+skills/context-kit/references/localization.md
+  s_c3218dfdc690e8::t_f4841c4ccae819 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "31c2115e3b3ff91691cff0270ba227fb5417cd94",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
