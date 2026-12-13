@@ -116,7 +116,7 @@ When a rule in this file is changed, write here what changed and why. What is wr
 - Terms: {{fill:glossary | the words chosen in this language for "why note", "reference", "invariant" and "planned", so that later documents use the same ones}}
 <!-- /if -->
 <!-- if:empty-repo -->
-- No structure exists yet. When the first code that spans more than one file lands: copy `references/_template.md` to `references/overview.md` (the main flow as a diagram, the components as a table, only invariants verified in the code) and add its row to the Reference table; give the "Record" list above and the `paths` line of the template real examples from the code; replace the generic wording about components in this skill's description, and about areas in the decisions skill's description, with the real names, and show both descriptions to the user; then delete this line
+- No structure exists yet. When the first code that spans more than one file lands: copy `references/_template.md` to `references/overview.md` (the main flow as a diagram, the components as a table, only invariants verified in the code) and add its row to the Reference table; append " — <a real example from the code>" to the bullets of the "Record" list above that have none; in the template's `paths` line keep the placeholder and add "such as <a real directory>"; replace the generic wording about the flow and the components in this skill's description, and about areas in the decisions skill's description, with the real names, and show both descriptions to the user; then delete this line, the sentence above the Reference table that points here, and the matching line in the instruction file's workflow section
 <!-- /if -->
 
 ## Reference table

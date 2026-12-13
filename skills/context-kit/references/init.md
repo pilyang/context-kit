@@ -14,7 +14,7 @@ ls -d .claude/skills .agents/skills 2>/dev/null
 | State | How to tell | Consequence |
 |---|---|---|
 | Has skills of this kind | A `SKILL.md` under `architecture`, `architectures`, `decisions` or `plans` in a skills directory | Stop init. Go to [upgrade.md](upgrade.md) |
-| Empty | No source files; at most a README, licence, instruction file | Frame only (step 8 is skipped) |
+| Empty | No source files; at most a README, licence, instruction file | Frame only: step 8 writes no structure documents, and still runs its check |
 | Has code | Source files exist | Structure documents are drafted in step 8 |
 | Has decision records | `docs/adr/`, `doc/adr/`, `docs/decisions/`, `adr/`, files named like `0001-*.md` or with "Status / Context / Decision" headings | Import is proposed in step 8 |
 
@@ -39,7 +39,7 @@ The description decides whether a skill is loaded at the moment it is needed. A 
 - Keep the shape of the baseline description: what the skill is, then "Use whenever" with the numbered cases, then what the other skills cover.
 - At most 1024 characters, counted as characters. In English the fixed text of the baseline description already takes about half of that, so the fills together have roughly 400 characters (other languages differ; count the result): prefer fewer, sharper phrases and components to a complete list. The first case is the one that matters most.
 
-For an empty repository there are no components or areas yet. Describe the project in the user's words, write the component case of architectures and the areas of decisions generically, and rely on the note placed in step 5 to refine both later.
+For an empty repository there are no components or areas yet. Describe the project in the user's words (without a name, if they gave none), write the main flow, the component case of architectures and the areas of decisions generically, and rely on the note placed in step 5 to refine them later.
 
 When a written source and the user disagree (a README that describes another project), use the user's words and say so in the summary.
 

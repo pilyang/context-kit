@@ -117,7 +117,7 @@ metadata:
 - 용어: {{fill:glossary | "why note", "reference", "invariant", "planned" 에 대해 이 언어로 고른 말. 이후 문서가 같은 말을 쓰도록}}
 <!-- /if -->
 <!-- if:empty-repo -->
-- 아직 구조가 없다. 여러 파일에 걸친 첫 코드가 들어오면: `references/_template.md` 를 복사해 `references/overview.md` 를 쓰고(전체 흐름은 다이어그램, 컴포넌트는 표, 불변식은 코드에서 확인한 것만) Reference 표에 행을 추가한다; 위 "기록한다" 목록과 템플릿의 `paths` 줄에 코드의 실제 이름으로 예시를 채운다; 이 skill 의 description 에서 컴포넌트를, decisions skill 의 description 에서 영역을 일반적으로 적은 문구를 실제 이름으로 바꾸고 두 description 을 사용자에게 보여준다; 그리고 이 줄을 지운다
+- 아직 구조가 없다. 여러 파일에 걸친 첫 코드가 들어오면: `references/_template.md` 를 복사해 `references/overview.md` 를 쓰고(전체 흐름은 다이어그램, 컴포넌트는 표, 불변식은 코드에서 확인한 것만) Reference 표에 행을 추가한다; 위 "기록한다" 목록에서 예시가 없는 항목 끝에 " — <코드의 실제 예시>" 를 붙인다; 템플릿의 `paths` 줄은 자리표시를 남기고 "예: <실제 디렉터리>" 를 덧붙인다; 이 skill 의 description 에서 흐름과 컴포넌트를, decisions skill 의 description 에서 영역을 일반적으로 적은 문구를 실제 이름으로 바꾸고 두 description 을 사용자에게 보여준다; 그리고 이 줄과, Reference 표 위에서 여기를 가리키는 문장과, 지침 파일 워크플로 절의 해당 줄을 지운다
 <!-- /if -->
 
 ## Reference 표
