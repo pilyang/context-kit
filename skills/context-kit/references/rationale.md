@@ -110,6 +110,8 @@ One plan grew to 100 KB of per-session history, pull request numbers and hashes,
 
 Lasting content moves out as soon as it is learned because the plan will be deleted. Decisions and constraints that were written only in a plan have been lost that way. The 20-line signal on "Context in progress" is the prompt to move things.
 
+The places include a document the project already keeps for a kind of fact (research notes, an operations guide, API documentation). Some lasting content is neither tied to one spot in the code, nor structure, nor a decision, and the instruction file is read in every session, so it should not take what is only sometimes needed.
+
 No links into plans: every such link breaks when the plan is deleted.
 
 ### `plan.commit`

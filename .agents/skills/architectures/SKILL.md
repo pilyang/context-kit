@@ -13,7 +13,7 @@ description: >
   (3) an explicit request — "구조 문서 확인", "check the structure docs".
   Reasons for decisions: the decisions skill.
 metadata:
-  context-kit-baseline: "1"
+  context-kit-baseline: "2"
   context-kit-language: "en"
 ---
 

@@ -12,7 +12,7 @@ description: >
   "X 대신 Y 로 바꾸자", "이 결정 기록해줘".
   Recording happens only after the user approves. The current structure itself belongs to the architectures skill.
 metadata:
-  context-kit-baseline: "1"
+  context-kit-baseline: "2"
   context-kit-language: "en"
 ---
 

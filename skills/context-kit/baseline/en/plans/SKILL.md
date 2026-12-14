@@ -64,14 +64,14 @@ Division of roles:
 - Do not write pull request numbers, the fact of a merge, commit hashes or a day-by-day account. Git and the hosting service know. Write in "Context in progress" only the temporary state git's log cannot show, such as a work branch or worktree not merged yet
 <!-- id:plan.move-out -->
 - Decisions made along the way do not pile up in the plan. Send them through the decisions skill's procedure (propose, then approval) and leave only the link. What falls short of the recording criteria goes to a code comment or a why note in architectures. A plan is a document that will be deleted, so a reason written here disappears with it
-- "Context in progress" holds only what the next session needs to pick the work up. What will still be true after the plan ends (something the user settled, a constraint learned by measurement, a trap in the tests or tools) moves, in the turn it is learned, to the place that fits (a test, a code comment, architectures, decisions, {{fill:instruction-file | the agent instruction file of this repository}}) and is deleted from the plan. When this section passes 20 lines, that is a sign that things to move have piled up
+- "Context in progress" holds only what the next session needs to pick the work up. What will still be true after the plan ends (something the user settled, a constraint learned by measurement, a trap in the tests or tools) moves, in the turn it is learned, to the place that fits (a test, a code comment, architectures, decisions, {{fill:instruction-file | the agent instruction file of this repository}}, or another document the project keeps for that kind of fact) and is deleted from the plan. When this section passes 20 lines, that is a sign that things to move have piled up
 - Do not link to a plan document from other documents (decisions, architectures, code comments). Plans are deleted, so the link breaks
 
 ## Finishing or dropping
 
 <!-- id:plan.close -->
 1. When nothing seems to remain, ask the user whether it is finished
-2. Before deleting, move anything worth keeping that exists only in the plan to the place that fits (a test, a code comment, architectures, decisions, {{fill:instruction-file}})
+2. Before deleting, move anything worth keeping that exists only in the plan to the place that fits (a test, a code comment, architectures, decisions, {{fill:instruction-file}}, or another document the project keeps for that kind of fact)
 3. Once confirmed, delete the plan document and remove its row from the table. There is no archive of finished plans. If needed, recover it from git
 
 Dropping a plan because the direction was abandoned works the same way.

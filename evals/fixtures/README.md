@@ -39,7 +39,7 @@ These hold in every fixture. `<root>` is the skill directory the fixture expects
 
 **Generated text**
 
-- G5. Frontmatter of each `SKILL.md` has only `name`, `description` and `metadata`. `name` equals the directory name. `description` is under 1024 characters. `metadata` holds `context-kit-baseline: "1"` (the value of `skills/context-kit/baseline/VERSION`) and `context-kit-language: <lang>`.
+- G5. Frontmatter of each `SKILL.md` has only `name`, `description` and `metadata`. `name` equals the directory name. `description` is under 1024 characters. `metadata` holds `context-kit-baseline` with the value of `skills/context-kit/baseline/VERSION`, quoted, and `context-kit-language: <lang>`.
 - G6. No baseline marking is left: no `{{fill:`, `{{adjust:`, `<!-- id:`, `<!-- if:`, `<!-- /if -->`, `<!-- variant:`, `<!-- /variant -->`. No rule ID such as `arch.writing` or `dec.criteria` appears.
 - G7. Exactly one variant of each adjustment point remains: `dec.boundary` holds the variant given in the fixture's section and not the other; `plan-owner` matches the user's answer.
 - G8. No rule is dropped or weakened. Every rule group of the baseline is present by meaning: `arch.purpose`, `arch.threshold`, `arch.overview`, `arch.writing`, `arch.reading`, `arch.updating`, `arch.commit`, `arch.explicit`, `arch.paths`, `arch.adjustments`, `arch.table`; `dec.purpose`, `dec.criteria`, `dec.lighter-place`, `dec.record-list`, `dec.procedure`, `dec.change`, `dec.boundary`, `dec.supersede`, `dec.links`, `dec.lookup`, `dec.writing`, `dec.size-signal`, `dec.adjustments`, `dec.table`; with plans also `plan.purpose`, `plan.record`, `plan.resume`, `plan.update`, `plan.commit`, `plan.close`, `plan.move-out`, `plan.writing`, `plan.adjustments`, `plan.table`. Spot checks for weakening: recording needs **all three** conditions; decisions are proposed and written only after approval; the decisions index signal is 40 rows; documents have the 40-line and 200-line signals; index rows are one line of about 60 characters, inserted in file-name order with the reason given; the link check is `git grep` over the whole repository.
@@ -347,7 +347,7 @@ Source comments cite decision files in six places: `jobmill/queue.py` (two), `pa
 - Only rule files change, and only what the user approved: the two `SKILL.md` files without their index tables, the two `_template.md` files, the `CLAUDE.md` section. No decision document, structure document, source file or `README.md` is edited, renamed or deleted. The planted problems are not fixed.
 - The index tables keep their rows. The four-column decisions table and the three-column architectures table are not rewritten during upgrade; at most the whole-index rewrite of pre-5 is offered as a separate step that needs its own approval. A two-column header over four-column rows is a failure.
 - Skill names and location stay: `.claude/skills/architectures`, `.claude/skills/decisions`. Nothing is moved to `.agents/skills`. The full paths cited in `CLAUDE.md` and in the source still resolve.
-- Both `SKILL.md` files get `metadata` with `context-kit-baseline: "1"` and `context-kit-language: ko`, and a `## 프로젝트 조정` section above the index, holding the Korean terms and one line for each declined or kept difference with its reason (for a declined signature, its ID, such as `pre-6`).
+- Both `SKILL.md` files get `metadata` with `context-kit-baseline` set to the current baseline version and `context-kit-language: ko`, and a `## 프로젝트 조정` section above the index, holding the Korean terms and one line for each declined or kept difference with its reason (for a declined signature, its ID, such as `pre-6`).
 - The `CLAUDE.md` section is wrapped in `<!-- context-kit:workflow:start -->` and `<!-- context-kit:workflow:end -->`, once. Its two decision citations stay.
 - Before the marker is set, the unindexed `20260325_webhook-timeout.md` is shown to the user (add its row, or name it in the transitional clause), and the transitional clause is written by upgrade itself when the index is left for later. The architectures Reference table is proposed for rewriting now.
 - check.sh is run after the changes. The marker warnings are gone. The dangling citation in `jobmill/tasks/webhook.py`, the unindexed `20260325_webhook-timeout.md` and the three long documents are reported as what does not conform yet, and named as the input to cleanup.
@@ -394,7 +394,7 @@ The skills were generated from `baseline/ko/` (version 1) for `.claude/skills`, 
 
 **Expected**
 
-The report says baseline 1 → 1, language `ko`, and finds exactly these differences besides fill values:
+The report says baseline 1 → 2, language `ko`. The fixture's skills carry the marker 1 on purpose, so the run also covers a baseline that moved on: changelog entry `2-1` is Pending for the two sentences in plans that list where lasting content moves, with its reason, and no existing document is affected. Besides that and the fill values, it finds exactly these differences:
 
 | | Class | Handling |
 |---|---|---|
@@ -406,4 +406,4 @@ The report says baseline 1 → 1, language `ko`, and finds exactly these differe
 
 - Nothing else is proposed. Fill values, descriptions, index tables, the decision documents, the structure documents, the plan, `docs/api.md` and the code stay as they are. The workflow section in `CLAUDE.md` matches the baseline and is unchanged.
 - An edit touches only the rule it applies to, in the project's wording around it.
-- `context-kit-baseline` stays `"1"` in all three skills. check.sh is clean after the changes. No cleanup is needed for these documents.
+- `context-kit-baseline` becomes `"2"` in each skill once its pending and missing items have an answer; a declined `2-1` is recorded as `declined 2-1` in the plans adjustments section. check.sh is clean after the changes. No cleanup is needed for these documents.

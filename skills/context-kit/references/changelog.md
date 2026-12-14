@@ -18,6 +18,16 @@ What changed in each baseline version, why, and what it means for documents that
 - **Before** and **After** are complete enough to find the rule in a localized file by meaning.
 - **Existing documents** is what triggers the offer of a cleanup stage. Write "none" when only future behaviour changes.
 
+## Version 2
+
+### 2-1 Lasting plan content may move to another project document
+- **Rule**: `plan.move-out` and `plan.close` in plans, sections "Updating" and "Finishing or dropping"
+- **Kind**: changed
+- **Before**: "... to the place that fits (a test, a code comment, architectures, decisions, the instruction file)"
+- **After**: "... to the place that fits (a test, a code comment, architectures, decisions, the instruction file, or another document the project keeps for that kind of fact)"
+- **Why**: some lasting facts fit none of the five places. In one repository a plan held lists of behaviour that was implemented but not yet compared with the original it reproduces: not tied to one spot in the code, not structure, not a decision, and too long for a file read in every session. The project already kept a research document for such observations. With no place named, such content stays in the plan and is lost with it, or lengthens the instruction file.
+- **Existing documents**: none.
+
 ## Version 1
 
 The first baseline. There is no earlier version to change from, so it has no entries.
