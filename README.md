@@ -32,6 +32,8 @@ Any agent that supports Agent Skills (Codex, Copilot, Gemini CLI, OpenCode, Amp 
 npx skills add pilyang/context-kit --skill context-kit
 ```
 
+Keep `--skill context-kit`. The repository also holds `architectures` and `decisions` skills under `.agents/skills`: they describe context-kit itself and are not meant to be installed. With one of them in your repository, context-kit would take your repository for one that already has its skills.
+
 ## Use
 
 In a git repository, ask your agent:
