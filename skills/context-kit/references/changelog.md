@@ -44,7 +44,7 @@ Repositories may hold skills with the same roles written before context-kit, wit
 
 ### pre-4 Decisions always rewritten in place, undated file names
 - **Signature**: "every file in references/ is currently valid"; file names without a date prefix.
-- **Now**: `dec.procedure` (dated names), `dec.boundary`.
+- **Now**: `dec.procedure` (dated names), `dec.change`, `dec.boundary`, `dec.supersede`, `dec.lookup` (a file missing from the table is an overturned decision).
 - **Existing documents**: rename each decision file to `yyyymmdd_<slug>.md` using the decision date written in it, with `git mv`, and fix every link (`dec.links`). After renaming, the test for "in effect" by tag sees the rename commit; see the caution below.
 
 ### pre-5 Four-column decision index

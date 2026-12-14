@@ -44,6 +44,8 @@ git log --merges --oneline -20        # is work merged into shared branches?
 | No release tags; work reaches a shared branch through merges or pull requests | `branch-merge`, with `boundary-branches` set to the default branch plus a long-lived integration branch (`dev`, `develop`) if one exists |
 | No release tags, no merge flow (a single author committing to one branch) | `release-tag` |
 
+A merge flow here means the way people's work, or a deployment, reaches a shared branch. A single author who merges an agent's work branches or worktrees into the main branch has no merge flow in this sense: that repository belongs to the last row.
+
 With `release-tag` and no tags yet, every decision tests as not yet in effect and is rewritten in place. That is the intended behaviour before a first release, so no third value exists.
 
 A deployed service that tags nothing but ships on every merge belongs to `branch-merge`.

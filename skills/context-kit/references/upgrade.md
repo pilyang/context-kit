@@ -25,7 +25,7 @@ cat <this skill's directory>/baseline/VERSION
 - Read the "Project adjustments" section of each skill. Everything listed there is settled: it is not proposed again unless a new baseline rule conflicts with it.
 - Note the adjustment values the repository is using (location, instruction file, plans, owner column, supersede boundary, signals) by reading its rules. They are kept as they are.
 - One value can show in more than one skill (the supersede boundary, the skill names). If two skills state different values, do not pick one: put the pair in the report as a choice.
-- An older rule set may not define a value at all. The usual case is the supersede boundary: rules that keep every document immutable have none. Detect such a value as init would ([adjustments.md](adjustments.md)) and put it in the report as a choice, with its effect on the existing documents: how many decisions would test as in effect and how many as not yet in effect under each value. A decision that is not yet in effect is rewritten in place when it changes, so a wrong boundary loses history. Do not infer how the project ships: ask the user how a change reaches its users (a tagged release, or every merge into a branch) and let that decide.
+- An older rule set may not define a value at all. The usual case is the supersede boundary: rules that keep every document immutable have none. Detect such a value as init would ([adjustments.md](adjustments.md)) and put it in the report as a choice, with its effect on the existing documents: how many decisions would test as in effect and how many as not yet in effect under each value. A decision that is not yet in effect is rewritten in place when it changes, so a wrong boundary loses history. Do not infer how the project ships: ask the user how a change reaches its users (a tagged release, or every merge into a branch) and let that decide. A project that ships to no one yet (a personal tool installed by hand) has no such event: recommend `release-tag`, under which nothing is in effect until a first tag and decisions go on being rewritten in place, as such a repository already does.
 - Note the terms the existing files and documents use for the template sections and the key ideas. The repository's own terms win over a localization's, because its documents are already written in them. They become the glossary in the adjustments section.
 - If the marker equals `baseline/VERSION`, there may still be differences the repository introduced. Continue; the comparison is cheap when little differs.
 
@@ -37,6 +37,8 @@ Three things differ from a fresh generation:
 - Text that describes only the state right after init is not expected once that state has passed: the note on an empty index table when the table has sections, the empty-repository note when the overview exists.
 - Where the repository keeps its own name for a skill or the entry document, the expected text carries that name, in new rules too, so that one file does not use two names.
 - A localization's sentences are used with the repository's own terms in place of the localization's (step 1).
+
+Placeholders that init replaces with real values (the path to the skill in a command) are replaced here too.
 
 This is what the rules would be if generated today. It is the thing the repository's files are compared with.
 
@@ -65,6 +67,10 @@ A rule that was changed in a commit after the skills were generated is the repos
 Skills with no marker have no such starting point, and hand-written rules drift in wording. A difference of wording that requires the same thing is Already there. A small difference in what is required, with no reason for it anywhere in the repository, is still reported as Changed here, but with the baseline's wording as the recommendation; when the user takes it, it is applied and leaves no line in the adjustments section.
 
 A rule that states a fixed token in another form (a translated supersede marking) is reported under the fixed tokens below, for the rule text. Documents already written with the other form follow the changelog's note for that signature.
+
+Hand-written rules also produce many small differences at once. Report them grouped by rule group, one item per group listing its sentences, and take the answer per group; the user can still single one sentence out.
+
+Rules say what should happen; the history says what did. When a rule that is about to change governs how work is done (where document updates are committed, who records a decision), look at recent commits for whether the repository followed its old rule, and say in the report what in the routine changes.
 
 Fill values are not differences. Component names, example flows, the test location and the phrases in a description belong to the project. A description is compared in the cases it covers, including their conditions ("before starting", "even when the user never says the word"), and in its pointer to the other skills.
 
@@ -130,8 +136,8 @@ Before the marker is set, make the mixed state explicit:
 Then:
 
 - Set `context-kit-baseline` under `metadata` in each skill's frontmatter to the content of `baseline/VERSION`, and `context-kit-language` to the language code. Add `metadata` if it is absent. Do this only when every Pending and Missing difference of that skill has an answer: applied, or declined and recorded. If the user left some unanswered, leave the marker as it was and list what is open.
-- If the workflow section had no markers, add them around its heading and the bullets that correspond to the baseline's. Bullets the project added stay outside, right after the end marker. They are not compared and need no line in any adjustments section.
-- Run `sh <this skill's directory>/scripts/check.sh` from the repository's top level. Errors in documents are not fixed here, whether they come from the rule changes (decision file names that now need a date) or were there before (a dangling citation, a document missing from the index): list them as the input to cleanup.
+- If the workflow section had no markers, add them around its heading and the bullets that correspond to the baseline's. Bullets the project added stay outside, right after the end marker. They are not compared and need no line in any adjustments section. A sentence the project appended inside a baseline bullet is moved out into a bullet of its own after the end marker. The heading keeps its level and wording.
+- Run `sh <this skill's directory>/scripts/check.sh` from the repository's top level. Errors in documents are not fixed here, whether they come from the rule changes (decision file names that now need a date) or were there before (a dangling citation, a document missing from the index): list them as the input to cleanup. An error that comes from a rule not applied to the documents yet (an undated decision file name) is expected until cleanup, also when a transitional clause names the file: say that it is the state the user chose, not a defect.
 
 ## 6. Offer the next stage
 
