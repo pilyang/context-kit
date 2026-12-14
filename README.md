@@ -22,14 +22,14 @@ The index of documents is specific to each repository, the rules need tuning per
 Claude Code, as a plugin:
 
 ```
-/plugin marketplace add <owner>/<repository>
+/plugin marketplace add pilyang/context-kit
 /plugin install context-kit@context-kit
 ```
 
 Any agent that supports Agent Skills (Codex, Copilot, Gemini CLI, OpenCode, Amp and others): install the folder `skills/context-kit` with your agent's skill installer, or copy it into your user skills directory. For example:
 
 ```
-npx skills add <owner>/<repository> --skill context-kit
+npx skills add pilyang/context-kit --skill context-kit
 ```
 
 ## Use
@@ -53,6 +53,10 @@ It only reads. It reports dangling citations of decision documents anywhere in t
 The generated skills are written in the language your repository's documents use. A few names stay in English in every language, because checks and upgrades rely on them; see `skills/context-kit/references/localization.md`.
 
 `skills/context-kit/baseline/en` is the normative rule set. `baseline/ko` is a maintained Korean localization. For other languages the skills are written from the English rules. To contribute a localization, follow "Adding or updating a localization" in `references/localization.md`.
+
+## An example in use
+
+[pilyang/vim-action](https://github.com/pilyang/vim-action) is a project whose skills are kept with context-kit, in Korean: see its [`.claude/skills`](https://github.com/pilyang/vim-action/tree/main/.claude/skills) for the three skills with their documents, and the workflow section in its `CLAUDE.md`. The examples in `skills/context-kit/examples/` are English adaptations of documents from that project.
 
 ## What is in this repository
 

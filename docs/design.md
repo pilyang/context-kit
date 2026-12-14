@@ -1,6 +1,6 @@
 # context-kit design
 
-Status: agreed design, written before implementation. This file is the shared brief for everyone (human or agent) who writes a part of the package. When the design changes, change this file in the same commit.
+Status: the design as agreed before implementation, kept as background for contributors. Details changed while the package was built and used; where this file and the package disagree, the documents under `skills/context-kit/` are right.
 
 ## 1. What context-kit is
 
@@ -139,7 +139,7 @@ Lineage, for the rationale and migration notes:
 | Generation | Traits | What went wrong |
 |---|---|---|
 | G0 | Record every technical decision, always a new immutable document, four-column index, structure documents updated only after a decision record | 229 rows, 75 KB index file |
-| G1 | Recording criteria (any one of three), git-based staleness with `paths`, why notes, partial supersede, exception for unmerged decisions | 322 rows in seven weeks, 258 KB index file, 211 supersede markers |
+| G1 | Recording criteria (any one of three), git-based staleness with `paths`, why notes, partial supersede, exception for unmerged decisions | Several hundred rows within weeks, an index file too large to read in one piece, a couple of hundred supersede markers |
 | G2 | All three conditions, propose then approve, "lighter place" table, 40 lines, 60-character rows, two-column table, rewrite in place, plans added | Over-corrected: no history even for decisions that had shipped |
 | G3 | G2 plus release boundary, whole-topic supersede, link check, moving lasting content out of plans | Baseline starting point |
 

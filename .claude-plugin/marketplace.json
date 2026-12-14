@@ -1,5 +1,6 @@
 {
   "name": "context-kit",
+  "description": "Generates and upgrades a repository's own architectures, decisions and plans skills",
   "owner": { "name": "pilyang", "email": "pilyang.dev@gmail.com" },
   "plugins": [
     {

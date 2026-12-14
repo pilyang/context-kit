@@ -13,7 +13,7 @@ Every document an agent reads is taken as true. A stale structure document or a 
 The generated skills belong to the repository, and a repository will change them. Without a fixed place for those changes, an upgrade cannot tell a deliberate change from an outdated rule and has to ask about every difference every time. Writing the change and its reason in one section makes it survive upgrades and explains it to the next person.
 
 ### `*.table` and `SKILL.md` holding only rules and an index
-The whole `SKILL.md` is read each time the skill is used; the references are read selectively. Anything that grows with the project therefore goes in `references/`, and the index stays one line per document. In one repository the index rows had grown to a few hundred characters each, with status and history in them, and the file reached 258 KB for 322 rows.
+The whole `SKILL.md` is read each time the skill is used; the references are read selectively. Anything that grows with the project therefore goes in `references/`, and the index stays one line per document. In one repository the index rows had grown to a few hundred characters each, with status and history in them, and the file became too large to read in one piece.
 
 The decisions table is split into sections by area, each a `###` heading with its own table, so that a reader opens one area and two branches that add rows to different areas do not touch the same lines.
 
@@ -57,7 +57,7 @@ A whole-project staleness report is expensive and rarely needed; making it an ex
 ## decisions
 
 ### `dec.criteria` — all three conditions
-The first generation recorded every technical decision. One repository reached 229 indexed records in five months; a later rule set that required only one of three conditions reached 322 in seven weeks. In both, most records were definitions of how a feature behaves, which the tests already pinned. Requiring all three leaves the records that actually prevent a revert. When the first repository re-judged its 229 records against these conditions, 32 remained and the rest moved to tests, comments and why notes.
+The first generation recorded every technical decision. One repository reached 229 indexed records in five months; under a later rule set that required only one of three conditions, another repository reached several hundred rows within weeks. In both, most records were definitions of how a feature behaves, which the tests already pinned. Requiring all three leaves the records that actually prevent a revert. When the first repository re-judged its 229 records against these conditions, 32 remained and the rest moved to tests, comments and why notes.
 
 ### `dec.lighter-place`
 A reason kept next to what it explains is read at the moment it matters and is deleted with the code. A decision document is read only if someone thinks to look. So the document is the last resort, used when the reason needs space to explain rejected alternatives or has nothing to sit beside.
@@ -71,7 +71,7 @@ The lists turn the three conditions into quick calls. "Tuning values" and "obser
 - Propose, then approval: an agent that records on its own records too much, because at the end of a task everything it did feels like a decision.
 - "Usually zero per pull request": gives the agent a base rate to check itself against.
 - Dated file names: the date orders files and index rows, and it tells a reader at a glance how old a decision is. Undated names were tried with rewrite-in-place and lost that.
-- 40 lines: the documents that ran long (up to 188 lines in one repository) carried the story of the review. Long documents bring stale detail into context when read. It is a signal to check for narrative, not a hard limit; consolidated topic documents sit close to it.
+- 40 lines: the documents that ran long (several times the limit in one repository) carried the story of the review. Long documents bring stale detail into context when read. It is a signal to check for narrative, not a hard limit; consolidated topic documents sit close to it.
 - File-name order in the table: appending at the end made every branch that recorded a decision conflict with every other.
 
 ### `dec.change`, `dec.boundary` — rewrite before it is in effect, supersede after
@@ -80,7 +80,7 @@ Two earlier rules both failed. "Every document is immutable" kept each false sta
 Which event marks "in effect" differs by project. A released application uses release tags. A service with continuous deployment uses the merge into the branch others work from. A project with no tags yet judges everything as not yet in effect, which is the right behaviour before a first release.
 
 ### `dec.supersede` — whole topic, no partial supersede
-With partial supersedes, the valid decision on a topic is spread over several files, each with a note about which part still holds. One repository had 211 such markers. The reader has to open them all. A new document that carries the whole current decision makes the table row the single place to look.
+With partial supersedes, the valid decision on a topic is spread over several files, each with a note about which part still holds. One repository had a couple of hundred such markers. The reader has to open them all. A new document that carries the whole current decision makes the table row the single place to look.
 
 The marking on the old document and the removal of its row happen in the same change. Done apart, the table shows two rows for one topic, or a document that is neither in the table nor marked, which the rules read as overturned.
 
