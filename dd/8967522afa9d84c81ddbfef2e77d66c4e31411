@@ -1,0 +1,22 @@
+evals/fixtures/README.md
+  s_c3218dfdc690e8::t_53da462719779f 44,375
+evals/fixtures/upgrade-adjusted/scaffold.sh
+  s_c3218dfdc690e8::t_d61561806af449 5
+  s_c3218dfdc690e8::t_53da462719779f 987,1107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dd8967522afa9d84c81ddbfef2e77d66c4e31411",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
