@@ -102,11 +102,27 @@ When every batch is done:
 - Remove the transitional clause from the adjustments section.
 - Add one lasting note there if the supersede boundary is the release tag: documents rewritten during cleanup were added by recent commits, so the tag test reports them as not yet in effect. Until the next release, compare the decision date written in such a document with the date of the last release tag. Remove this note after that release.
 - If the repository keeps eval files or other material that names decision documents, fix the names there.
-- The comment changes made source files newer than the structure documents that describe them, so the freshness check of the architectures skill now fires for those documents. Confirm for each that only comments changed and raise its `last-verified`.
+- The comment changes made source files newer than the structure documents that describe them, so the freshness check of the architectures skill now fires for those documents. Confirm for each that only comments changed and raise its `last-verified`. If such a document was already stale before cleanup, or the user kept it out of scope, leave it and say so: it needs its ordinary check with the architectures skill, which will now also show the comment-only commits.
+- The note on consolidated documents and the release test (changelog, "Cautions for cleanup") applies only when a document's content was rewritten or a document was created and release tags exist. A rename alone needs none.
 - Run check.sh once more and report the before and after: rows, index size, documents.
 
 ## What cleanup does not do
 
 - It does not decide a verdict without the user.
 - It does not re-open decisions. A record that is kept or merged keeps its substance; if the user wants to change a decision, that is the decisions skill's ordinary procedure, after cleanup.
-- It does not touch plans beyond renaming files that carry dates. A plan is compressed to its handover state the next time it is updated.
+- It does not touch plans on its own beyond renaming files that carry dates. A plan is compressed to its handover state the next time it is updated.
+
+## A plan as a batch, when the user asks
+
+A user may want a long plan brought to its handover state now. Treat that plan as one batch, with the same order: verdict table first, edits after approval, source changed in comments only.
+
+The verdicts are per entry of the plan:
+
+| Verdict | When |
+|---|---|
+| Stays in the plan | It is needed to continue this plan: how the work is run, a blocked point, something waiting for the user. Merge entries that say one thing; where a later entry overturned an earlier one, keep the later |
+| Moves to its place | It stays valid after the plan ends. Name the place and give the exact text: a test, a code comment at a named symbol, a structure document, the instruction file, another document the project keeps for that kind of fact, or a decision candidate (which then follows the decisions skill's procedure) |
+| Already elsewhere | Say where, with the file and line. Delete from the plan |
+| Out of date | The work is done or the point no longer holds. Delete |
+
+Check each "already elsewhere" by opening the place. Where an entry contradicts the instruction file or another document, show the pair and ask which is current. Open items that fit none of these stay in the plan's remaining work or go where the user says.
