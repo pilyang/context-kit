@@ -1,0 +1,26 @@
+docs/design.md
+  s_c3218dfdc690e8::t_a00b1de6694737 3,142
+skills/context-kit/references/rationale.md
+  s_c3218dfdc690e8::t_a00b1de6694737 16,60,74,83
+README.md
+  s_c3218dfdc690e8::t_a00b1de6694737 25,32,57-59
+  s_c3218dfdc690e8::t_a49436e1e01da8 60
+.claude-plugin/marketplace.json
+  s_c3218dfdc690e8::t_a00b1de6694737 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "163b506e2eb378429aec533ad4296540cd5e6d23",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
