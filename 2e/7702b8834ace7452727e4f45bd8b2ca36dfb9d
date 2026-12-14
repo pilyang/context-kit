@@ -1,0 +1,41 @@
+.agents/skills/architectures/references/baseline-and-localizations.md
+  s_c3218dfdc690e8::t_afe145cf371a54 1-50
+.agents/skills/decisions/references/_template.md
+  s_c3218dfdc690e8::t_e009695de0bc11 1-23
+.agents/skills/architectures/references/_template.md
+  s_c3218dfdc690e8::t_e009695de0bc11 1-34
+.agents/skills/architectures/SKILL.md
+  s_c3218dfdc690e8::t_39415fedbe5a6d 101-103
+  s_c3218dfdc690e8::t_e009695de0bc11 1-100
+.agents/skills/architectures/references/overview.md
+  s_c3218dfdc690e8::t_970704df700068 1-57
+.agents/skills/architectures/references/procedures-and-checks.md
+  s_c3218dfdc690e8::t_0e1acecea37404 1-59
+.agents/skills/decisions/SKILL.md
+  s_c3218dfdc690e8::t_e009695de0bc11 1-122,125-130
+  s_c3218dfdc690e8::t_fdc8a9ccf7ef99 123-124
+AGENTS.md
+  s_c3218dfdc690e8::t_e009695de0bc11 1-19
+CLAUDE.md
+  s_c3218dfdc690e8::t_e009695de0bc11 1
+.claude/skills/architectures
+  s_c3218dfdc690e8::t_88e3e00fa52ec0 1
+.claude/skills/decisions
+  s_c3218dfdc690e8::t_b76221a7529cff 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2e7702b8834ace7452727e4f45bd8b2ca36dfb9d",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}

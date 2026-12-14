@@ -1,0 +1,23 @@
+skills/context-kit/baseline/en/architectures/SKILL.md
+  s_c3218dfdc690e8::t_a3240bf457e147 108,119,127-130
+skills/context-kit/baseline/ko/architectures/SKILL.md
+  s_c3218dfdc690e8::t_26a409316b6ac0 109,120,128-131
+skills/context-kit/references/init.md
+  s_c3218dfdc690e8::t_29674d248c9b57 40-42,59,78,99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "62de6fd8d3639bcb15d687546d4c30ee782b9ef6",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "unknown"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}

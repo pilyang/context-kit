@@ -1,0 +1,35 @@
+skills/context-kit/references/adjustments.md
+  s_c3218dfdc690e8::t_53da462719779f 3
+skills/context-kit/baseline/ko/architectures/SKILL.md
+  s_c3218dfdc690e8::t_53da462719779f 92
+skills/context-kit/baseline/en/plans/SKILL.md
+  s_c3218dfdc690e8::t_53da462719779f 63
+docs/design.md
+  s_c3218dfdc690e8::t_53da462719779f 106
+skills/context-kit/references/upgrade.md
+  s_c3218dfdc690e8::t_53da462719779f 26
+skills/context-kit/references/rationale.md
+  s_c3218dfdc690e8::t_53da462719779f 43
+.agents/skills/architectures/SKILL.md
+  s_c3218dfdc690e8::t_53da462719779f 78
+skills/context-kit/baseline/ko/plans/SKILL.md
+  s_c3218dfdc690e8::t_53da462719779f 63
+skills/context-kit/baseline/en/architectures/SKILL.md
+  s_c3218dfdc690e8::t_53da462719779f 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "083041aeb868cc1ccc4221b2578c9e00108acb93",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+skills/context-kit/references/cleanup.md
+  s_c3218dfdc690e8::t_61b433a5d50d2e 38,41,47,55,57,62-63,69,72,78-79,90-92
+skills/context-kit/references/upgrade.md
+  s_c3218dfdc690e8::t_b1404e8cb623a8 61,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2925a30cd89c1f17121de609f5f492549b3db4f2",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "unknown"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
