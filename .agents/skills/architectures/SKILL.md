@@ -75,7 +75,7 @@ In the same turn that work affecting the structure finishes:
 3. If the component level is affected, update `overview.md` too
 4. If a weighty decision is involved, follow the decisions skill's procedure (propose, then approval) and link it from the why note. Update the structure document even when no decision is recorded
 
-The document update goes in the same commit (pull request) as the code change. In the same commit, that commit becomes the base commit and the freshness check does not fire. A commit that only fixes the document, such as a typo, also moves the base commit, so check then that nothing in `paths` disagrees with it.
+The document update goes in the same pull request as the code change; when the work is committed directly, in the same commit. When the implementation is handed to a worker on its own branch or worktree, the update is still committed on that branch before it is merged, whether the worker or the coordinating session writes it. The document's commit is then the base commit or comes after the code's commits, and the freshness check does not fire. A commit that only fixes the document, such as a typo, also moves the base commit, so check then that nothing in `paths` disagrees with it.
 
 ## Explicit invocation
 

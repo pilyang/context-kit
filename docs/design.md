@@ -103,7 +103,7 @@ Only what a mechanical check needs is fixed. Upgrade finds sections by meaning a
 | Layer | Contents |
 |---|---|
 | Fixed | The fixed items above, the template section set, two-column index tables |
-| Adjustment points | The nine below. Init detects or asks. |
+| Adjustment points | The eight below. Init detects or asks. |
 | Fill values | Content, not policy: the components and user phrases in each description, the examples in the recording criteria, the "left to the code" list, where tests live, domain-specific items to record or not record |
 | Free adjustments | Any rule a repository changes or adds on its own. Written in the adjustments section with the reason. |
 
@@ -117,7 +117,6 @@ Only what a mechanical check needs is fixed. Upgrade finds sections by meaning a
 | Use plans | Yes, no | Asked |
 | Plan owner column | Yes, no | Asked when plans are used |
 | Supersede boundary | Release tag, merge into a named branch | Detected from tags and merge flow |
-| Commit for document updates | Same commit as the code, or a separate commit by the coordinating session after merge | Default: same commit |
 | Decisions index size signal | Row count | Default: 40 |
 | Active plan limit | Number | Default: 3; per owner when the owner column is on |
 

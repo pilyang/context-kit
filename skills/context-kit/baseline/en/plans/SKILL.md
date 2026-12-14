@@ -60,11 +60,7 @@ Division of roles:
 - Move finished items to "Done" and bring "Remaining" and "Context in progress" to the current state
 - "Done" is one line of result per step. No per-session story, no review process, no account of measurements
 <!-- id:plan.commit -->
-<!-- variant:doc-commit=same-commit -->
-- The plan update goes in the code commit of that work. A commit that changes only the plan is made only when there is no code change, as when stopping ("that's it for today")
-<!-- variant:doc-commit=after-merge -->
-- The plan update goes in the code commit of that work. When the implementation is handed to a worker on its own branch or worktree, the coordinating session updates the plan and the structure documents in one commit after merging that work. A commit that changes only the plan is made only in that case and when there is no code change, as when stopping ("that's it for today")
-<!-- /variant -->
+- The plan update goes in the same pull request as the code of that work; when the work is committed directly, in the code commit. When the implementation is handed to a worker on its own branch or worktree, the update is still committed on that branch before it is merged. Apart from that, a commit that changes only the plan is made only when there is no code change, as when stopping ("that's it for today")
 - Do not write pull request numbers, the fact of a merge, commit hashes or a day-by-day account. Git and the hosting service know. Write in "Context in progress" only the temporary state git's log cannot show, such as a work branch or worktree not merged yet
 <!-- id:plan.move-out -->
 - Decisions made along the way do not pile up in the plan. Send them through the decisions skill's procedure (propose, then approval) and leave only the link. What falls short of the recording criteria goes to a code comment or a why note in architectures. A plan is a document that will be deleted, so a reason written here disappears with it

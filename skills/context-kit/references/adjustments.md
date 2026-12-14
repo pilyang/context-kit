@@ -1,6 +1,6 @@
 # Adjustment points
 
-The nine choices a repository makes when the skills are generated. Detect what can be detected, ask only the two that cannot, and show every value in the summary so the user can correct it.
+The eight choices a repository makes when the skills are generated. Detect what can be detected, ask only the two that cannot, and show every value in the summary so the user can correct it.
 
 A repository may also change any other rule. That is a free adjustment: it is not asked about, and it is written in the skill's "Project adjustments" section when it happens.
 
@@ -12,7 +12,6 @@ A repository may also change any other rule. That is a free adjustment: it is no
 | Use plans | `if:plans` | Yes, no | Asked |
 | Plan owner column | `variant:plan-owner`, `if:plan-owner` | `on`, `off` | Asked, when plans are used |
 | Supersede boundary | `variant:supersede-boundary`, `adjust:boundary-branches` | `release-tag`, `branch-merge` | Detected |
-| Commit for document updates | `variant:doc-commit` | `same-commit`, `after-merge` | Default `same-commit` |
 | Decisions index size signal | `adjust:decisions-index-signal` | A row count | Default 40 |
 | Active plan limit | `adjust:active-plan-limit` | A number | Default 3 |
 
@@ -49,9 +48,6 @@ With `release-tag` and no tags yet, every decision tests as not yet in effect an
 
 A deployed service that tags nothing but ships on every merge belongs to `branch-merge`.
 
-### Commit for document updates
-Default `same-commit`. Choose `after-merge` only when the user says, or the instruction file shows, that implementation is handed to workers on their own branches or worktrees while a coordinating session keeps the shared documents.
-
 ### Size signal and plan limit
 Use the defaults. They are shown in the summary; the user changes them there if they want.
 
@@ -74,7 +70,6 @@ Skills              .agents/skills/{architectures,decisions,plans}
                     .claude/skills/* symlinks (CLAUDE.md is present)
 Instruction file    AGENTS.md  (workflow section; CLAUDE.md gets @AGENTS.md)
 Supersede boundary  release tag (v0.1.0 … v0.2.0 found)
-Document commits    same commit as the code
 Plans               yes, owner column off, up to 3 active
 Decisions signal    40 rows
 Replaces            <existing guidance about architecture or decision documents, quoted,

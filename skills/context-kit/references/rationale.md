@@ -40,7 +40,7 @@ Step 4 (an invariant that cannot be followed is a structural change) is there be
 In the first generation the structure document was updated only as the second half of recording a decision. Structural changes that involved no decision left the documents stale, and that was most changes.
 
 ### `arch.commit`
-Same commit as the code means the freshness check has nothing to report afterwards, and the disagreement between code and document is visible in one diff. The after-merge variant exists for projects where implementation runs in a separate worker: the worker does not own the shared documents, so the coordinating session updates them once.
+In the same pull request as the code, the freshness check has nothing to report afterwards and the disagreement between code and document is visible in one diff. The same holds when the implementation runs in a separate worker. Who writes the update is one question and when it is merged is another: a worker may not own the shared documents, and the coordinating session can then write the update, but on that branch before the merge. An update made after the merge costs a second, document-only commit on the main branch, a follow-up pull request where the branch is protected, a review that never shows the structural change, and a gap in which other sessions read a stale document. What remains is that two branches editing the same document conflict; in a structure document that conflict says both changed the same structure, which someone has to look at anyway.
 
 ### `arch.paths`
 A document with `paths` covering the whole source tree is flagged by every commit. People then stop running the check.
