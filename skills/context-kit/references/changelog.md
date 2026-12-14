@@ -83,6 +83,12 @@ Repositories may hold skills with the same roles written before context-kit, wit
 - **Why**: lists of code paths go stale with the code, and a "deferred" alternative is an open question, which belongs in a plan or an issue.
 - **Existing documents**: none have to change. New documents use the current template.
 
+### pre-12 Documents updated after the merge
+- **Signature**: a rule that has the coordinating session update the plan or the structure documents in a commit of their own after merging a worker's branch.
+- **Now**: `arch.commit`, `plan.commit`.
+- **Why**: see `arch.commit` in `rationale.md`.
+- **Existing documents**: none. Tell the user that the routine changes: what was a commit on the main branch after the merge becomes a commit on the work branch before it.
+
 ## Cautions for cleanup
 
 - **Consolidating breaks the release test.** A document rewritten or newly created during cleanup was added by a recent commit, so `git tag --contains` on its first commit reports it as not yet in effect. For such documents compare the decision date written in the document with the date of the last release tag, and note this in the adjustments section until the next release.

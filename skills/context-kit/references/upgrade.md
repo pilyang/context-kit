@@ -24,6 +24,7 @@ cat <this skill's directory>/baseline/VERSION
 - The marker gives the baseline version the skills were generated from, and the language. With no marker, the version is "unknown" and the language is the one the files are written in.
 - Read the "Project adjustments" section of each skill. Everything listed there is settled: it is not proposed again unless a new baseline rule conflicts with it.
 - Note the adjustment values the repository is using (location, instruction file, plans, owner column, supersede boundary, signals) by reading its rules. They are kept as they are.
+- One value can show in more than one skill (the supersede boundary, the skill names). If two skills state different values, do not pick one: put the pair in the report as a choice.
 - An older rule set may not define a value at all. The usual case is the supersede boundary: rules that keep every document immutable have none. Detect such a value as init would ([adjustments.md](adjustments.md)) and put it in the report as a choice, with its effect on the existing documents: how many decisions would test as in effect and how many as not yet in effect under each value. A decision that is not yet in effect is rewritten in place when it changes, so a wrong boundary loses history. Do not infer how the project ships: ask the user how a change reaches its users (a tagged release, or every merge into a branch) and let that decide.
 - Note the terms the existing files and documents use for the template sections and the key ideas. The repository's own terms win over a localization's, because its documents are already written in them. They become the glossary in the adjustments section.
 - If the marker equals `baseline/VERSION`, there may still be differences the repository introduced. Continue; the comparison is cheap when little differs.
@@ -31,6 +32,11 @@ cat <this skill's directory>/baseline/VERSION
 ## 2. Build the expected text
 
 Resolve the baseline for this repository's adjustment values, as init would, without writing it into the repository: choose the variants the repository uses, keep the conditions that apply, drop the unchosen variants and the marking lines. For a language with a usable localization, use it ([localization.md](localization.md)). Leave the `fill` markings in place: they mark the positions where the repository's text is expected to differ.
+
+Three things differ from a fresh generation:
+- Text that describes only the state right after init is not expected once that state has passed: the note on an empty index table when the table has sections, the empty-repository note when the overview exists.
+- Where the repository keeps its own name for a skill or the entry document, the expected text carries that name, in new rules too, so that one file does not use two names.
+- A localization's sentences are used with the repository's own terms in place of the localization's (step 1).
 
 This is what the rules would be if generated today. It is the thing the repository's files are compared with.
 
@@ -56,6 +62,10 @@ git log -p --follow -- <the rule file>
 
 A rule that was changed in a commit after the skills were generated is the repository's own change, whatever it now resembles.
 
+Skills with no marker have no such starting point, and hand-written rules drift in wording. A difference of wording that requires the same thing is Already there. A small difference in what is required, with no reason for it anywhere in the repository, is still reported as Changed here, but with the baseline's wording as the recommendation; when the user takes it, it is applied and leaves no line in the adjustments section.
+
+A rule that states a fixed token in another form (a translated supersede marking) is reported under the fixed tokens below, for the rule text. Documents already written with the other form follow the changelog's note for that signature.
+
 Fill values are not differences. Component names, example flows, the test location and the phrases in a description belong to the project. A description is compared in the cases it covers, including their conditions ("before starting", "even when the user never says the word"), and in its pointer to the other skills.
 
 An older rule often has the project's own items inside it, such as a kind of decision the project records. Applying a signature replaces the rule, not those items: carry them into the matching list of the new rule. If an item contradicts a baseline rule (a tuning value listed as something to record), show it as Changed here. If the user keeps it, write in the adjustments line that it adds a kind of record to consider and does not replace the three conditions: such a record is still written only when all three hold.
@@ -64,6 +74,7 @@ Also check:
 - A baseline skill the repository does not have (usually `plans`): offer it. If accepted, generate it as init would, after asking about the owner column.
 - Fixed tokens ([localization.md](localization.md)): a fixed token that was translated or renamed is reported. Exception: existing skill names (`architecture`) and an existing entry document name are kept, and recorded as an adjustment.
 - The frontmatter: keys other than `name`, `description`, `metadata` are reported with the note that some agents reject them. Removing them is the user's call.
+- Other files in a skill's directory (an eval set, notes) are not compared. If one quotes a rule that is about to change, say so in the report.
 
 For skills with no marker, expect many **Pending** differences. Group them by the signature they belong to and present each signature once, not each rule. A signature's "Now" names the main rule groups. Applying it means bringing every place that states the old behaviour in line: the purpose line, the description, the template, the workflow section, and steps in the other skill that refer to it. Afterwards reread each changed file for references to text that is no longer there.
 
@@ -91,6 +102,8 @@ Already there (1)
 - Show the repository's current text and the proposed text in the repository's language. Quote the reason from the changelog or the rationale; translate it, do not invent one.
 - Say for each pending change whether existing documents are affected.
 - For skills that predate the baseline, show the glossary and any adjustment value that had to be chosen.
+- An item that offers choices marks exactly one as recommended, so that "apply what you recommend" has one meaning.
+- Show what applying would write besides the rules: the lines for the adjustments section, and a transitional clause if a document or table would stay in the older form (step 5).
 - The user answers per item or for all: apply, decline, or keep with a reason. Missing rules need an answer too.
 
 ## 5. Apply
@@ -104,7 +117,8 @@ For what the user approved:
 For what the user declined or kept:
 
 - Write one line in that skill's "Project adjustments" section and nowhere else: the section overrides the rules above it, so a kept difference is not also worked into the text of other rules. The line says what the repository does, the reason, and for a declined baseline change its changelog ID (for example `declined 3-1`, or `declined pre-6` for a signature of an older rule set). If the section does not exist (skills that predate the baseline), create it above the index table.
-- Rules that exist only here get a line there too, if they are not already listed: what the rule is, and the reason.
+- A rule that exists only here stays where it is and gets a line there too, if it is not already listed: what the rule is, and the reason. A note that only bridges old documents and new rules (which documents are still in an older form, how to judge them meanwhile) is a transitional clause: move it into the adjustments section in the form [cleanup.md](cleanup.md) step 2 describes, or propose deleting it when no document it speaks of is left.
+- A kept name is recorded once, in the adjustments section of the skill that has the name. Other skills that link to it need no line.
 - Do not reformat what you did not change: quoting, spacing and line breaks stay as the repository has them.
 
 Before the marker is set, make the mixed state explicit:
@@ -122,5 +136,7 @@ Then:
 ## 6. Offer the next stage
 
 For each applied change with an "Existing documents" note other than "none", look at whether any document is actually affected. If some are, or check.sh reports errors or size warnings, say what does not conform yet and offer the cleanup stage ([cleanup.md](cleanup.md)). If nothing is affected, say so and do not offer it. It is optional and needs its own approval. A repository may run on the new rules with old documents for as long as it likes: the transitional clause that cleanup's first step writes makes that state explicit.
+
+If an applied rule contradicts something outside the repository that the agent also follows (a personal instruction file, the agent's stored notes about this project), tell the user which and where. Do not edit it.
 
 Close by telling the user what changed, what was kept and why, and that the rule changes should be committed, following the repository's commit conventions. Commit only if the user agrees.

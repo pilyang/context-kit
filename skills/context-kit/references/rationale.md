@@ -15,6 +15,8 @@ The generated skills belong to the repository, and a repository will change them
 ### `*.table` and `SKILL.md` holding only rules and an index
 The whole `SKILL.md` is read each time the skill is used; the references are read selectively. Anything that grows with the project therefore goes in `references/`, and the index stays one line per document. In one repository the index rows had grown to a few hundred characters each, with status and history in them, and the file reached 258 KB for 322 rows.
 
+The decisions table is split into sections by area, each a `###` heading with its own table, so that a reader opens one area and two branches that add rows to different areas do not touch the same lines.
+
 ## architectures
 
 ### `arch.threshold` — the five-minute test
@@ -34,6 +36,8 @@ An agent that knows nothing about the project needs one document to start from. 
 ### `arch.reading` — freshness from git
 An earlier form stored a verified commit hash in the document. It went wrong whenever someone forgot to update it, and it could not be trusted after a rebase. Deriving the base from the document's own last commit needs no bookkeeping: if code under `paths` changed after the document last changed, the document needs a look. `last-verified` exists so that a look that finds nothing wrong still moves the base forward.
 
+A document that is not committed yet has no base commit, and the command prints nothing for it, exactly as for a current document. Without the rule that names this case, a new document reads as verified.
+
 Step 4 (an invariant that cannot be followed is a structural change) is there because agents otherwise work around a documented contract quietly.
 
 ### `arch.updating` — same turn, with or without a decision
@@ -44,6 +48,8 @@ In the same pull request as the code, the freshness check has nothing to report 
 
 ### `arch.paths`
 A document with `paths` covering the whole source tree is flagged by every commit. People then stop running the check.
+
+The overview is the exception because it describes the whole: no narrow path set fits it, and one that is too narrow never fires. Its `paths` are the top-level source directories of the components it names, and what is checked there is narrower in turn: only whether a component or the overall flow changed.
 
 ### `arch.explicit`
 A whole-project staleness report is expensive and rarely needed; making it an explicit request keeps it out of ordinary work. Updates in that mode wait for confirmation because a report over every document can be wrong about several of them at once.
@@ -75,6 +81,8 @@ Which event marks "in effect" differs by project. A released application uses re
 
 ### `dec.supersede` — whole topic, no partial supersede
 With partial supersedes, the valid decision on a topic is spread over several files, each with a note about which part still holds. One repository had 211 such markers. The reader has to open them all. A new document that carries the whole current decision makes the table row the single place to look.
+
+The marking on the old document and the removal of its row happen in the same change. Done apart, the table shows two rows for one topic, or a document that is neither in the table nor marked, which the rules read as overturned.
 
 The exception for an old file that holds several independent decisions exists for imported or older documents; new documents are one decision each.
 
