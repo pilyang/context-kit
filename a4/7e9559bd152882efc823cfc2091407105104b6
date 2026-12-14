@@ -1,0 +1,23 @@
+skills/context-kit/references/adjustments.md
+  s_c3218dfdc690e8::t_c8eec5f5fef8e3 47-48
+skills/context-kit/references/changelog.md
+  s_c3218dfdc690e8::t_a28d9ef8978f32 47
+skills/context-kit/references/upgrade.md
+  s_c3218dfdc690e8::t_7ef3291a6c40fb 28,41-42,71-74,139-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a47e9559bd152882efc823cfc2091407105104b6",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
