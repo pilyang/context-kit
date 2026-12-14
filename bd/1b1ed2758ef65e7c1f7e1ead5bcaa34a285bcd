@@ -1,0 +1,37 @@
+skills/context-kit/baseline/VERSION
+  s_c3218dfdc690e8::t_7b9344a44aed8a 1
+.agents/skills/decisions/SKILL.md
+  s_c3218dfdc690e8::t_7b9344a44aed8a 15
+.claude-plugin/plugin.json
+  s_c3218dfdc690e8::t_7b9344a44aed8a 3
+evals/fixtures/README.md
+  s_c3218dfdc690e8::t_ece75c93785b84 42,350,397,409
+skills/context-kit/baseline/en/plans/SKILL.md
+  s_c3218dfdc690e8::t_7b9344a44aed8a 67,74
+skills/context-kit/baseline/ko/plans/SKILL.md
+  s_c3218dfdc690e8::t_7b9344a44aed8a 67,74
+.agents/skills/architectures/SKILL.md
+  s_c3218dfdc690e8::t_7b9344a44aed8a 16
+skills/context-kit/baseline/ko/VERSION
+  s_c3218dfdc690e8::t_7b9344a44aed8a 1
+skills/context-kit/references/rationale.md
+  s_c3218dfdc690e8::t_7b9344a44aed8a 113-114
+skills/context-kit/references/changelog.md
+  s_c3218dfdc690e8::t_7b9344a44aed8a 21-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bd1b1ed2758ef65e7c1f7e1ead5bcaa34a285bcd",
+  "prompts": {},
+  "sessions": {
+    "s_c3218dfdc690e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1dfa7e3-52f1-4bf2-a85e-273a1358160d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
