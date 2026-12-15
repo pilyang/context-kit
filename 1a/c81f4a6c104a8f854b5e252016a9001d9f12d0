@@ -1,0 +1,19 @@
+README.md
+  s_e632f84914f098::t_7a0d381d7ba6b0 55,57,67-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1ac81f4a6c104a8f854b5e252016a9001d9f12d0",
+  "prompts": {},
+  "sessions": {
+    "s_e632f84914f098": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2bc64d1-e2e5-44c0-a9b4-515acb60edd9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "pilyang <pilyang.dev@gmail.com>"
+    }
+  }
+}
