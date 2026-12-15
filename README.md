@@ -52,9 +52,9 @@ It only reads. It reports dangling citations of decision documents anywhere in t
 
 ## Languages
 
-The generated skills are written in the language your repository's documents use. A few names stay in English in every language, because checks and upgrades rely on them; see `skills/context-kit/references/localization.md`.
+The generated skills are written in the language your repository's documents use. A few names stay in English in every language, because checks and upgrades rely on them; see [`skills/context-kit/references/localization.md`](skills/context-kit/references/localization.md).
 
-`skills/context-kit/baseline/en` is the normative rule set. `baseline/ko` is a maintained Korean localization. For other languages the skills are written from the English rules. To contribute a localization, follow "Adding or updating a localization" in `references/localization.md`.
+`skills/context-kit/baseline/en` is the normative rule set. `baseline/ko` is a maintained Korean localization. For other languages the skills are written from the English rules. To contribute a localization, follow "Adding or updating a localization" in [`references/localization.md`](skills/context-kit/references/localization.md).
 
 ## An example in use
 
@@ -64,9 +64,9 @@ The generated skills are written in the language your repository's documents use
 
 | Path | Contents |
 |---|---|
-| `skills/context-kit/` | The skill: procedures, baseline, rationale for every rule, changelog, examples, the check script |
-| `evals/fixtures/` | Scripts that build sample repositories for evaluating init and upgrade |
-| `scripts/check-localizations.sh` | Maintainer check: every localization matches the English baseline in version, files and markings |
-| `docs/design.md` | The design of context-kit |
+| [`skills/context-kit/`](skills/context-kit/) | The skill: procedures, baseline, rationale for every rule, changelog, examples, the check script |
+| [`evals/fixtures/`](evals/fixtures/) | Scripts that build sample repositories for evaluating init and upgrade |
+| [`scripts/check-localizations.sh`](scripts/check-localizations.sh) | Maintainer check: every localization matches the English baseline in version, files and markings |
+| [`docs/design.md`](docs/design.md) | The design of context-kit |
 
 Limits of this version: the repository must use git, and one skill root per repository (no monorepo support).
